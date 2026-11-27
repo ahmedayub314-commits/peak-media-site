@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+{% block main %}
+<section class="section">
+  <div class="wrap">
+    <div class="ty">
+      <div class="ty__ico">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"/>
+        </svg>
+      </div>
+      <h1 class="t-h1">{{ c.thankyou.heading }}</h1>
+      <p class="lead" style="margin-top:var(--s5)">{{ c.thankyou.sub }}</p>
+
+      {% if site.calendar_url %}
+      <div class="ty__cal">
+        <h2 class="t-h3">{{ c.thankyou.book_h }}</h2>
+        <p class="fine" style="margin-top:var(--s3)">{{ c.thankyou.book_sub }}</p>
+        <div class="ty__cal-embed">
+          <iframe src="{{ site.calendar_url }}" title="Book a call with Peak Media"
+                  loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="fine">
+          Calendar not loading?
+          <a href="{{ site.calendar_url }}" target="_blank" rel="noopener"
+             style="color:var(--brand-2)">Open it in a new tab</a>.
+        </p>
+      </div>
+      {% endif %}
+
+      <div class="steps ty__steps">
+        {% for s in c.thankyou["steps"] %}
+        <div class="step">
+          <span class="step__n">{{ s.n }}</span>
+          <h2 class="t-h3">{{ s.h }}</h2>
+          <p>{{ s.p }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="fine" style="margin-top:var(--s8)">{{ c.thankyou.meanwhile }}</p>
+      <div class="btn-row" style="justify-content:center;margin-top:var(--s5)">
+        <a class="btn btn--ghost" href="tel:{{ site.phone_href }}">{{ site.phone_display }}</a>
+        <a class="btn btn--ghost" href="/">Back to the site</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  /* fire the conversion on the confirmation page too, so a native form POST
+     that redirects here is still counted even if the submit handler was skipped */
+  if (window.gtag) gtag('event','conversion_confirmed',{form:'peak-application'});
+</script>
+{% endblock %}

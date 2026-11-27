@@ -1,0 +1,168 @@
+{% import "charts.html" as ch %}
+{% from "charts.html" import area %}
+
+{# ---- Compact "glance" card used in the hero ---- #}
+{% macro glance(d) %}
+<div class="glance" data-reveal>
+  <div class="glance__head">
+    <div class="adm__account">
+      <span class="adm__avatar">{{ d.initials }}</span>
+      <span>
+        <span class="adm__name">{{ d.account }}</span>
+        <span class="adm__meta">{{ d.meta }}</span>
+      </span>
+    </div>
+    <span class="pill pill--up"><i class="dot dot--live"></i> Live</span>
+  </div>
+
+  <div class="glance__kpis">
+    {% for k in d.kpis[:3] %}
+    <div class="glance__kpi">
+      <span class="adm__kpi-l">{{ k.label }}</span>
+      <span class="adm__kpi-v">{{ k.value }}</span>
+      <span class="adm__kpi-d {{ 'up' if k.good else 'down' }}">
+        {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }}
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="glance__chart">
+    {{ ch.dualline(d.series.revenue, d.series.spend, 620, 168, 'hero') }}
+    <div class="adm__legend">
+      <span><i style="background:var(--viz-2)"></i> Revenue</span>
+      <span><i style="background:var(--viz-1)"></i> Spend</span>
+    </div>
+  </div>
+
+  <p class="adm__note"><b>Sample data.</b> Representative layout. Live client reporting is shared under NDA.</p>
+</div>
+{% endmacro %}
+
+
+{# ---- Full ad-manager replica used in the mechanism section ---- #}
+{% macro full(d) %}
+<div class="win" data-reveal>
+  <div class="win__bar">
+    <span class="win__dots"><i></i><i></i><i></i></span>
+    <span class="win__tag">Client reporting view</span>
+  </div>
+
+  <div class="adm">
+    <div class="adm__top">
+      <div class="adm__account">
+        <span class="adm__avatar">{{ d.initials }}</span>
+        <span>
+          <span class="adm__name">{{ d.account }}</span>
+          <span class="adm__meta">{{ d.meta }}</span>
+        </span>
+      </div>
+      <span class="adm__range">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        {{ d.range }}
+      </span>
+    </div>
+
+    <p class="adm__tier">1 &middot; Business outcome</p>
+    <div class="adm__kpis">
+      {% for k in d.kpis %}
+      <div class="adm__kpi">
+        <span class="adm__kpi-l">{{ k.label }}</span>
+        <span class="adm__kpi-v">{{ k.value }}</span>
+        <span class="adm__kpi-d {{ 'up' if k.good else 'down' }}">
+          {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }} vs prev.
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <p class="adm__tier">2 &middot; Media health</p>
+    <div class="adm__kpis adm__kpis--sub">
+      {% for k in d.health %}
+      <div class="adm__kpi">
+        <span class="adm__kpi-l">{{ k.label }}</span>
+        <span class="adm__kpi-v">{{ k.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="adm__chart">
+      <div class="adm__chart-head">
+        <span class="eyebrow eyebrow--plain">Revenue against spend</span>
+        <div class="adm__legend">
+          <span><i style="background:var(--viz-2)"></i> Revenue</span>
+          <span><i style="background:var(--viz-1)"></i> Amount spent</span>
+        </div>
+      </div>
+      {{ ch.dualline(d.series.revenue, d.series.spend, 900, 190, 'full') }}
+    </div>
+
+    <div class="adm__scroll">
+      <table class="adm__table">
+        <caption class="sr-only">Sample campaign performance table showing a representative Peak Media client reporting layout.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Campaign</th>
+            <th scope="col">Amount spent</th>
+            <th scope="col">Purchase ROAS</th>
+            <th scope="col">Cost per purchase</th>
+            <th scope="col">CTR (all)</th>
+            <th scope="col">Purchases</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in d.rows %}
+          <tr>
+            <td>
+              <span class="adm__row-state">
+                <i class="adm__state{{ ' adm__state--off' if r.state == 'off' else (' adm__state--learn' if r.state == 'learn' else '') }}"></i>
+                {{ r.name }}
+              </span>
+            </td>
+            <td>{{ r.spend }}</td>
+            <td class="{{ 'adm__good' if r.roas|float >= 3 else ('adm__bad' if r.roas|float < 2 else '') }}">{{ r.roas }}</td>
+            <td>{{ r.cpa }}</td>
+            <td>{{ r.ctr }}</td>
+            <td>{{ r.purchases }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="adm__note">
+      <b>Sample data.</b> {{ d.note }}
+    </p>
+  </div>
+</div>
+{% endmacro %}
+
+
+{# ---- Compact per-platform reporting panel (the "receipts" grid) ---- #}
+{% macro panel(p, idx) %}
+<article class="rpanel" data-reveal data-d="{{ idx }}">
+  <header class="rpanel__head">
+    <span class="rpanel__badge" style="--tone:var(--{{ p.tone }})">{{ p.initials }}</span>
+    <span class="rpanel__who">
+      <span class="rpanel__plat">{{ p.platform }}</span>
+      <span class="rpanel__acct">{{ p.account }}</span>
+    </span>
+    <span class="rpanel__range">{{ p.range }}</span>
+  </header>
+
+  <div class="rpanel__chart">
+    {{ area(p.series, 520, 92, p.tone, 'rp' ~ idx) }}
+  </div>
+
+  <dl class="rpanel__metrics">
+    {% for m in p.metrics %}
+    <div class="rpanel__m">
+      <dt>{{ m.l }}</dt>
+      <dd>{{ m.v }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</article>
+{% endmacro %}

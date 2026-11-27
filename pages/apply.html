@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+
+{% block main %}
+<section class="section section--tight">
+  <div class="wrap wrap--wide">
+    <div class="apply">
+
+      {# ---------------- FORM ---------------- #}
+      <div>
+        <p class="eyebrow eyebrow--brand">{{ c.apply.eyebrow }}</p>
+        <h1 class="t-h1" style="margin-top:var(--s4)">{{ c.apply.heading }}</h1>
+        <p class="lead" style="margin-top:var(--s4);max-width:34em">{{ c.apply.sub }}</p>
+
+        <form class="applyform" style="margin-top:var(--s7)"
+              name="peak-application" method="POST"
+              action="{{ site.form_endpoint or '/thank-you.html' }}"
+              {% if not site.form_endpoint %}data-netlify="true" netlify-honeypot="_gotcha"{% endif %}
+              data-lead-form data-multistep novalidate>
+
+          <input type="hidden" name="form-name" value="peak-application">
+          <p hidden><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="applyform__head">
+            <ol class="applyform__steps" data-progress-steps>
+              {% for l in c.apply.step_labels %}
+              <li><span>{{ "%02d"|format(loop.index) }}</span>{{ l }}</li>
+              {% endfor %}
+            </ol>
+            <div class="applyform__progress"><div class="applyform__bar" data-progress-bar></div></div>
+            <span class="sr-only" data-progress-count>Step 1 of 3</span>
+          </div>
+
+          <div class="applyform__body">
+
+            {# -- STEP 1: one tap, no typing. Foot in the door. -- #}
+            <div class="step-pane" data-step>
+              <div>
+                <p class="step-pane__h">{{ c.apply.steps[0].h }}</p>
+                <p class="step-pane__sub">{{ c.apply.steps[0].sub }}</p>
+              </div>
+              <div class="field" data-autoadvance>
+                <span class="sr-only" id="goal-lbl">What you most want fixed</span>
+                <div class="choices choices--stack" role="radiogroup" aria-labelledby="goal-lbl">
+                  {% for o in c.apply.goal_options %}
+                  <label class="choice">
+                    <input type="radio" name="primary_goal" value="{{ o }}" required>
+                    <span>{{ o }}</span>
+                  </label>
+                  {% endfor %}
+                </div>
+                <p class="field__error" role="alert">Choose the closest one.</p>
+              </div>
+            </div>
+
+            {# -- STEP 2: the qualification. Visible options, floor on show. -- #}
+            <div class="step-pane" data-step hidden>
+              <div>
+                <p class="step-pane__h">{{ c.apply.steps[1].h }}</p>
+                <p class="step-pane__sub">{{ c.apply.steps[1].sub }}</p>
+              </div>
+              <div class="field">
+                <span class="field__label" id="spend-lbl">Monthly ad spend, all platforms
+                  <span class="field__req">required</span></span>
+                <div class="choices" role="radiogroup" aria-labelledby="spend-lbl">
+                  {% for o in c.apply.spend_options %}
+                  <label class="choice">
+                    <input type="radio" name="monthly_ad_spend" value="{{ o }}" required>
+                    <span>{{ o }}</span>
+                  </label>
+                  {% endfor %}
+                </div>
+                <p class="field__error" role="alert">Pick the closest range so we know if we can help.</p>
+                <p class="field__hint">{{ c.apply.spend_hint }}</p>
+              </div>
+              <div class="field">
+                <span class="field__label" id="mgr-lbl">Who runs the ads today?
+                  <span class="field__opt">optional</span></span>
+                <div class="choices" role="radiogroup" aria-labelledby="mgr-lbl">
+                  {% for o in c.apply.manager_options %}
+                  <label class="choice">
+                    <input type="radio" name="managed_by" value="{{ o }}">
+                    <span>{{ o }}</span>
+                  </label>
+                  {% endfor %}
+                </div>
+                <p class="field__hint">{{ c.apply.manager_hint }}</p>
+              </div>
+            </div>
+
+            {# -- STEP 3: contact LAST, never first. -- #}
+            <div class="step-pane" data-step hidden>
+              <div>
+                <p class="step-pane__h">{{ c.apply.steps[2].h }}</p>
+                <p class="step-pane__sub">{{ c.apply.steps[2].sub }}</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-site">Your store or website
+                  <span class="field__req">required</span></label>
+                <input class="input" id="f-site" name="website" type="text" inputmode="url"
+                       autocomplete="url" spellcheck="false" placeholder="yourstore.com" required>
+                <p class="field__error" role="alert">Please add your website so we know what to look at.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="f-name">Your name
+                    <span class="field__req">required</span></label>
+                  <input class="input" id="f-name" name="name" type="text"
+                         autocomplete="name" placeholder="Alex Rivera" required>
+                  <p class="field__error" role="alert">We need a name to address the teardown to.</p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f-email">Work email
+                    <span class="field__req">required</span></label>
+                  <input class="input" id="f-email" name="email" type="email"
+                         autocomplete="email" placeholder="alex@yourstore.com" required>
+                  <p class="field__error" role="alert">Please use an email we can actually reach you on.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-phone">Phone
+                  <span class="field__opt">optional, and it speeds things up</span></label>
+                <input class="input" id="f-phone" name="phone" type="tel"
+                       autocomplete="tel" placeholder="(612) 555 0134">
+              </div>
+              <div class="field">
+                <label class="field__label" for="f-detail">Anything we should know?
+                  <span class="field__opt">optional</span></label>
+                <textarea class="textarea" id="f-detail" name="details"
+                  placeholder="{{ c.apply.detail_hint }}"></textarea>
+              </div>
+              <button class="btn btn--primary btn--lg btn--block" type="submit" data-cta="apply-submit">
+                {{ c.apply.submit }}{{ ch.arrow(16) }}
+              </button>
+              <p class="fine" style="text-align:center">{{ c.apply.privacy }}</p>
+            </div>
+
+          </div>
+
+          <div class="applyform__foot">
+            <button class="btn btn--ghost btn--sm" type="button" data-back hidden>Back</button>
+            <button class="btn btn--solid btn--sm" type="button" data-next>Continue</button>
+          </div>
+        </form>
+      </div>
+
+      {# ---------------- ASIDE ---------------- #}
+      <aside class="apply__aside">
+        <div class="whoyoumeet">
+          <span class="whoyoumeet__pic">PM</span>
+          <p>{{ site.response_promise }} You will be talking to the person who would run your account.</p>
+        </div>
+
+        <h2 class="t-h3" style="margin-top:var(--s7)">{{ c.apply.aside_h }}</h2>
+        <div class="steps" style="margin-top:var(--s5)">
+          {% for s in c.apply.aside_steps %}
+          <div class="step">
+            <span class="step__n">{{ "%02d"|format(loop.index) }}</span>
+            <h3 class="t-h3" style="font-size:1.02rem">{{ s.h }}</h3>
+            <p>{{ s.p }}</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <ul class="trustlist">
+          {% for t in c.apply.aside_trust %}
+          <li>{{ ch.check(13) }}<span>{{ t }}</span></li>
+          {% endfor %}
+        </ul>
+
+        <p class="fine" style="margin-top:var(--s6)">
+          In a hurry? Call <a href="tel:{{ site.phone_href }}" style="color:var(--brand-2)">{{ site.phone_display }}</a>.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+/* carry the hero's ?site= through to the first field so the visitor
+   never retypes what they already gave us */
+(function(){
+  var v = new URLSearchParams(location.search).get('site');
+  if (!v) return;
+  var el = document.getElementById('f-site');
+  if (el && !el.value) el.value = v.replace(/^https?:\/\//i, '').trim();
+})();
+</script>
+{% endblock %}

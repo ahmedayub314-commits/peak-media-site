@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+{% block main %}
+<section class="phead">
+  <div class="phead__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--wide phead__inner">
+    <p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>
+    <h1>{{ c.services.heading }}</h1>
+    <p class="lead">{{ c.services.sub }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--wide">
+    {% for s in c.services["items"] %}
+    <article class="svcrow" id="{{ s.icon }}" data-reveal>
+      <div class="svcrow__left">
+        <span class="svc__ico">{% include "icons/" + s.icon + ".html" %}</span>
+        <h2 class="t-h2">{{ s.name }}</h2>
+      </div>
+      <div class="svcrow__right">
+        <p class="lead">{{ s.copy }}</p>
+        <ul class="svc__list" style="margin-top:var(--s5)">
+          {% for pt in s.points %}
+          <li>{{ ch.check(13) }}<span>{{ pt }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--invert">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.notfor.heading }}</h2>
+      <p class="lead">{{ c.notfor.sub }}</p>
+    </div>
+    <div class="grid grid--2" data-dim>
+      {% for n in c.notfor["items"] %}
+      <div class="notfor__item" data-reveal data-d="{{ loop.index }}">
+        <span class="notfor__x">{{ ch.cross(13) }}</span>
+        <div><h3 class="t-h3">{{ n.h }}</h3><p>{{ n.p }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

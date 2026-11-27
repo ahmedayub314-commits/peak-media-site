@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+{% import "dashboard.html" as dash %}
+{% block main %}
+<section class="phead">
+  <div class="phead__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--wide phead__inner">
+    <p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>
+    <h1>{{ c.proof.heading }}</h1>
+    <p class="lead">{{ c.proof.sub }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--wide">
+    {{ dash.full(c.proof.dashboard) }}
+
+    <h2 class="t-h3 mech__h" data-reveal>{{ c.proof.points_heading }}</h2>
+    <div class="grid grid--4 mech mech--tight" data-reveal data-dim>
+      {% for p in c.proof.points %}
+      <div class="mech__item"><h3>{{ p.h }}</h3><p>{{ p.p }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--line" id="cases">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.cases_meta.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.cases_meta.heading }}</h2>
+      <p class="lead">{{ c.cases_meta.sub }}</p>
+      {% if c.cases_meta.portfolio_note %}
+      <p class="fine" style="margin-top:var(--s4)">{{ c.cases_meta.portfolio_note }}</p>
+      {% endif %}
+    </div>
+    <div class="grid grid--3" data-dim>
+      {% for cs in c["cases"] %}
+        {% if cs.get("placeholder") %}
+        <div class="case case--empty" data-reveal data-d="{{ loop.index }}">
+          <p class="quote__pending">Case study pending</p>
+          <p class="fine">{{ cs.hint }}</p>
+        </div>
+        {% else %}
+        <article class="case" data-reveal data-d="{{ loop.index }}">
+          <div class="case__top">
+            <div class="case__client">
+              <span class="case__name">{{ cs.client }}</span>
+              <span class="case__vertical">{{ cs.vertical }}</span>
+            </div>
+            <p class="case__headline">{{ cs.headline }}</p>
+          </div>
+          <div class="case__stats case__stats--method">
+            {% for m in cs.metrics %}
+            <div class="casemetric">
+              <span class="casemetric__fig">{{ m.figure }}</span>
+              <span class="casemetric__lbl">{{ m.label }}</span>
+              <span class="casemetric__method" style="grid-column:2">{{ m.method }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% if cs.get("mechanism") %}<p class="case__mech">{{ cs.mechanism }}</p>{% endif %}
+          <p class="case__consent">Published with the client\'s written permission.</p>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--line" id="receipts">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.screenshots.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.screenshots.heading }}</h2>
+      <p class="lead">{{ c.screenshots.sub }}</p>
+    </div>
+    <div class="grid grid--2" data-dim>
+      {% for p in c.screenshots["panels"] %}
+      {{ dash.panel(p, loop.index) }}
+      {% endfor %}
+    </div>
+    <p class="fine" style="margin-top:var(--s5)">{{ c.screenshots.note }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.testimonials.heading }}</h2>
+    </div>
+    <div class="grid grid--3" data-dim>
+      {% for t in c.testimonials["items"] %}
+        {% if t.get("placeholder") %}
+        <div class="card quote quote--empty" data-reveal data-d="{{ loop.index }}">
+          <p class="quote__pending">Awaiting client approval</p>
+          <p class="fine">{{ t.hint }}</p>
+        </div>
+        {% else %}
+        <figure class="card quote" data-reveal data-d="{{ loop.index }}">
+          <blockquote class="quote__text">{{ t.quote }}</blockquote>
+          <figcaption class="quote__who">
+            {% if t.get("photo") %}<img class="quote__avatar" src="{{ t.photo }}" alt="">
+            {% else %}<span class="quote__avatar quote__avatar--initials">{{ t.initials }}</span>{% endif %}
+            <span><span class="quote__name">{{ t.name }}</span><br>
+            <span class="quote__role">{{ t.role }}</span></span>
+          </figcaption>
+        </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

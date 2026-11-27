@@ -1,0 +1,84 @@
+{# ===========================================================
+   Chart macros. All geometry computed in build.py filters.
+   Charts are decorative: aria-hidden + a text summary alongside.
+   =========================================================== #}
+
+{% macro area(values, w=680, h=200, tone='viz-1', id='c1') %}
+<svg class="chart" viewBox="0 0 {{ w }} {{ h }}" preserveAspectRatio="none"
+     role="img" aria-hidden="true" focusable="false" style="height:{{ h }}px">
+  <defs>
+    <linearGradient id="fill-{{ id }}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="var(--{{ tone }})" stop-opacity=".30"/>
+      <stop offset="1"   stop-color="var(--{{ tone }})" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  {% for i in range(1, 4) %}
+  <line class="grid-line" x1="0" x2="{{ w }}" y1="{{ h * i / 4 }}" y2="{{ h * i / 4 }}"/>
+  {% endfor %}
+  <path class="area" d="{{ values|areapath(w, h, 6) }}" fill="url(#fill-{{ id }})"/>
+  <path class="line" d="{{ values|sparkpath(w, h, 6) }}" style="stroke:var(--{{ tone }})"/>
+</svg>
+{% endmacro %}
+
+{% macro dualline(a, b, w=680, h=210, id='d1') %}
+{# Both series share one Y domain. Without this the smaller series is
+   rescaled to fill the same height and the chart misrepresents it. #}
+{% set lo = (a + b)|min %}
+{% set hi = (a + b)|max %}
+<svg class="chart" viewBox="0 0 {{ w }} {{ h }}" preserveAspectRatio="none"
+     role="img" aria-hidden="true" focusable="false" style="height:{{ h }}px">
+  <defs>
+    <linearGradient id="fill-{{ id }}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--viz-2)" stop-opacity=".26"/>
+      <stop offset="1" stop-color="var(--viz-2)" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  {% for i in range(1, 5) %}
+  <line class="grid-line" x1="0" x2="{{ w }}" y1="{{ h * i / 5 }}" y2="{{ h * i / 5 }}"/>
+  {% endfor %}
+  <path class="area" d="{{ a|areapath(w, h, 8, lo, hi) }}" fill="url(#fill-{{ id }})"/>
+  <path class="line line--2" d="{{ a|sparkpath(w, h, 8, true, lo, hi) }}"/>
+  <path class="line line--1" d="{{ b|sparkpath(w, h, 8, true, lo, hi) }}"/>
+</svg>
+{% endmacro %}
+
+{% macro spark(values, tone='up', w=120, h=30, id='s1') %}
+<svg class="spark" viewBox="0 0 {{ w }} {{ h }}" preserveAspectRatio="none"
+     role="img" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sf-{{ id }}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--{{ tone }})" stop-opacity=".3"/>
+      <stop offset="1" stop-color="var(--{{ tone }})" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path class="a" d="{{ values|areapath(w, h, 3) }}" fill="url(#sf-{{ id }})"/>
+  <path class="l" d="{{ values|sparkpath(w, h, 3) }}" style="stroke:var(--{{ tone }})"/>
+</svg>
+{% endmacro %}
+
+{% macro arrow(size=16) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 12h14M13 6l6 6-6 6"/>
+</svg>
+{% endmacro %}
+
+{% macro check(size=14) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20 6 9 17l-5-5"/>
+</svg>
+{% endmacro %}
+
+{% macro cross(size=14) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+     stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+  <path d="M18 6 6 18M6 6l12 12"/>
+</svg>
+{% endmacro %}
+
+{% macro caret(dir='up', size=12) %}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  {% if dir == 'up' %}<path d="M12 5 4 16h16z"/>{% else %}<path d="M12 19 4 8h16z"/>{% endif %}
+</svg>
+{% endmacro %}

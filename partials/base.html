@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="{{ site.theme }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.path }}">
+{% if page.noindex or site.demo_mode %}<meta name="robots" content="noindex,nofollow">{% endif %}
+{% if site.demo_mode %}<meta name="pm:build" content="demo">{% endif %}
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peak Media">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.path }}">
+<meta property="og:image" content="{{ site.url }}/assets/brand/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#08090C">
+
+{# Fonts are self-hosted: no third-party connection, no FOUT from a CDN round trip. #}
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-600.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-400.woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css{{ assethash("/css/fonts.css") }}">
+<link rel="stylesheet" href="/css/tokens.css{{ assethash("/css/tokens.css") }}">
+<link rel="stylesheet" href="/css/base.css{{ assethash("/css/base.css") }}">
+<link rel="stylesheet" href="/css/components.css{{ assethash("/css/components.css") }}">
+<link rel="stylesheet" href="/css/dashboard.css{{ assethash("/css/dashboard.css") }}">
+<link rel="stylesheet" href="/css/sections.css{{ assethash("/css/sections.css") }}">
+{% block head_extra %}{% endblock %}
+
+<script>document.documentElement.classList.remove('no-js');{% if site.demo_mode and not site.form_endpoint %}window.PM_DEMO_FORMS=true;{% endif %}</script>
+
+{# ---- Analytics / ad tracking. IDs live in content.json -> site.tracking ---- #}
+{% if site.tracking.ga4_id %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.tracking.ga4_id }}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','{{ site.tracking.ga4_id }}');
+{% if site.tracking.google_ads_id %}gtag('config','{{ site.tracking.google_ads_id }}');{% endif %}
+</script>
+{% endif %}
+{% if site.tracking.meta_pixel_id %}
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','{{ site.tracking.meta_pixel_id }}');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+ src="https://www.facebook.com/tr?id={{ site.tracking.meta_pixel_id }}&ev=PageView&noscript=1"></noscript>
+{% endif %}
+
+<script type="application/ld+json">
+{{ site.schema_json }}
+</script>
+</head>
+
+<body class="{{ page.body_class or '' }}">
+<a class="skip" href="#main">Skip to content</a>
+{% block header %}{% include "header.html" %}{% endblock %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% block footer %}{% include "footer.html" %}{% endblock %}
+{% if not page.body_class %}
+<div class="stickycta" data-sticky-cta>
+  <a class="btn btn--primary btn--block" href="/apply.html" data-cta="sticky-mobile">
+    {{ nav.cta_label }}
+  </a>
+</div>
+{% endif %}
+<script src="/js/app.js{{ assethash("/js/app.js") }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

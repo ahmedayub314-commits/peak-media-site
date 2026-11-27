@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+{% block main %}
+<section class="phead">
+  <div class="phead__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--wide phead__inner">
+    <p class="eyebrow eyebrow--brand">{{ c.team.eyebrow }}</p>
+    <h1>{{ c.team.heading }}</h1>
+    <p class="lead">{{ c.team.sub }}</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap wrap--wide">
+    <div class="statband" data-reveal>
+      {% for s in c.statband %}
+      <div class="statband__cell">
+        <span class="metric__value">
+          <span data-count="{{ s.value }}" data-fmt="{{ s.fmt }}"
+                {% if s.get("dp") is not none %}data-dp="{{ s.dp }}"{% endif %}
+                {% if s.get("suffix") %}data-suffix="{{ s.suffix }}"{% endif %}>0</span>
+        </span>
+        <span class="metric__label">{{ s.label }}</span>
+        <span class="metric__sub">{{ s.sub }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="fine statband__note">{{ c.statband_note }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap--wide">
+    <div class="grid grid--3" data-dim>
+      {% for m in c.team.members %}
+      <div class="card person" data-reveal data-d="{{ loop.index }}">
+        <span class="person__pic">{{ m.name[0] }}</span>
+        <h2 class="t-h3">{{ m.name }}</h2>
+        <p class="person__role">{{ m.role }}</p>
+        <p>{{ m.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt section--line">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.process.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.process.heading }}</h2>
+    </div>
+    <div class="grid grid--3" data-dim>
+      {% for s in c.process["steps"] %}
+      <div class="step" data-reveal data-d="{{ loop.index }}">
+        <span class="step__n">{{ s.n }} &middot; {{ s.time }}</span>
+        <h3 class="t-h3">{{ s.h }}</h3>
+        <p>{{ s.p }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

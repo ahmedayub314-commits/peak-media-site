@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+{% import "charts.html" as ch %}
+{% import "dashboard.html" as dash %}
+
+{% block main %}
+
+{# ============ 1. HERO ============ #}
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--wide hero__inner">
+
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--brand" data-reveal>{{ c.hero.eyebrow }}</p>
+
+      <h1 class="t-hero hero__h1" data-reveal data-d="1">
+        {{ c.hero.headline_a }}<br>
+        <span class="grad">{{ c.hero.headline_b }}</span>
+      </h1>
+
+      <p class="lead hero__sub" data-reveal data-d="2">{{ c.hero.sub }}</p>
+
+      {# one-field foot in the door: the URL carries through to the application #}
+      <form class="urlform" action="/apply.html" method="get" data-reveal data-d="3">
+        <label class="sr-only" for="hero-url">{{ c.hero.field_label }}</label>
+        <div class="urlform__row">
+          <span class="urlform__prefix" aria-hidden="true">https://</span>
+          <input class="urlform__input" id="hero-url" name="site" type="text"
+                 inputmode="url" autocomplete="url" spellcheck="false"
+                 placeholder="{{ c.hero.field_placeholder }}" required>
+          <button class="btn btn--primary urlform__btn" type="submit" data-cta="hero-url">
+            {{ c.hero.field_button }}{{ ch.arrow(15) }}
+          </button>
+        </div>
+        <p class="fine urlform__hint">{{ c.hero.field_hint }}</p>
+      </form>
+
+      <ul class="hero__trust" data-reveal data-d="4">
+        {% for t in c.hero.trust %}
+        <li><span class="hero__tick">{{ ch.check(12) }}</span>{{ t }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      {{ dash.glance(c.proof.dashboard) }}
+    </div>
+
+  </div>
+</section>
+
+{# ============ 2. PROOF BAR ============ #}
+<section class="section--tight" aria-label="Peak Media at a glance">
+  <div class="wrap wrap--wide">
+    <div class="statband" data-reveal>
+      {% for s in c.statband %}
+      <div class="statband__cell">
+        <span class="metric__value">
+          <span data-count="{{ s.value }}" data-fmt="{{ s.fmt }}"
+                {% if s.get("dp") is not none %}data-dp="{{ s.dp }}"{% endif %}
+                {% if s.get("suffix") %}data-suffix="{{ s.suffix }}"{% endif %}>0</span>
+        </span>
+        <span class="metric__label">{{ s.label }}</span>
+        <span class="metric__sub">{{ s.sub }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="fine statband__note">{{ c.statband_note }}</p>
+    {% if c.cases_meta.portfolio_note %}
+    <p class="fine statband__note" style="margin-top:var(--s3)">{{ c.cases_meta.portfolio_note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{# ============ 3. BADGES / BORROWED AUTHORITY ============ #}
+<section class="section--tight" aria-label="Partnerships">
+  <div class="wrap wrap--wide">
+    <div class="authority" data-reveal>
+      <p class="eyebrow">Verified partner status</p>
+      <div class="authority__marks">
+        {% for b in c.badges %}
+        <span class="authority__mark">{{ ch.check(13) }}{{ b.label }}</span>
+        {% endfor %}
+        <span class="authority__mark authority__mark--muted">Minneapolis, Minnesota</span>
+      </div>
+    </div>
+    {% if c.clients.logos %}
+    <div class="logos" style="margin-top:var(--s7)">
+      <div class="logos__track">
+        {% for pass in range(2) %}
+          {% for l in c.clients.logos %}
+          <span class="logos__item">{% if l.get("img") %}<img src="{{ l.img }}" alt="{{ l.name }}">{% else %}{{ l.name }}{% endif %}</span>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# ============ 4. THE ATTRIBUTION GAP ============ #}
+<section class="section section--alt section--line" id="gap">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.gap.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.gap.heading }}</h2>
+      <p class="lead">{{ c.gap.sub }}</p>
+    </div>
+
+    {% set claimed = c.gap["claims"]|sum(attribute="value") %}
+    {% set actual = c.gap.actual_value %}
+    {% set overlap = claimed - actual %}
+    {% set actual_pct = (actual / claimed * 100)|round(2) %}
+
+    <div class="gap" data-reveal data-d="1">
+      <div class="gap__bars">
+
+        <div class="gap__block">
+          <div class="gap__head">
+            <span class="gap__lbl">{{ c.gap.claims_label }}</span>
+            <span class="gap__val">{{ claimed|money }}</span>
+          </div>
+          <div class="gap__track gap__track--stack">
+            {% for cl in c.gap["claims"] %}
+            <span class="gap__seg" style="--w:{{ (cl.value / claimed * 100)|round(2) }}%;--tone:var(--{{ cl.tone }})"></span>
+            {% endfor %}
+          </div>
+          <div class="gap__keys">
+            {% for cl in c.gap["claims"] %}
+            <span class="gap__key"><i style="background:var(--{{ cl.tone }})"></i>{{ cl.src }} <b>{{ cl.value|money }}</b></span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="gap__block">
+          <div class="gap__head">
+            <span class="gap__lbl">{{ c.gap.actual_label }}</span>
+            <span class="gap__val">{{ actual|money }}</span>
+          </div>
+          <div class="gap__track">
+            <span class="gap__seg gap__seg--real" style="--w:{{ actual_pct }}%;--tone:var(--up)"></span>
+            <span class="gap__over" style="--left:{{ actual_pct }}%;--w:{{ (100 - actual_pct)|round(2) }}%">
+              <span class="gap__over-tag">{{ overlap|money }} {{ c.gap.overlap_label|lower }}</span>
+            </span>
+          </div>
+          <div class="gap__keys">
+            <span class="gap__key"><i style="background:var(--up)"></i>{{ c.gap.actual_src }} <b>{{ actual|money }}</b></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="gap__callout">
+        <p class="gap__payoff">{{ c.gap.payoff }}</p>
+      </div>
+      <p class="fine gap__note">{{ c.gap.gap_note }}</p>
+    </div>
+  </div>
+</section>
+
+{# ============ 5. THE MECHANISM + FULL DASHBOARD ============ #}
+<section class="section" id="reporting">
+  <div class="wrap wrap--wide">
+    <div class="shead shead--center" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.proof.heading }}</h2>
+      <p class="lead">{{ c.proof.sub }}</p>
+    </div>
+
+    {{ dash.full(c.proof.dashboard) }}
+
+    <div class="grid grid--4 mech" data-reveal data-d="1" data-dim>
+      {% for p in c.proof.points %}
+      <div class="mech__item">
+        <h3>{{ p.h }}</h3>
+        <p>{{ p.p }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ 6. SERVICES ============ #}
+<section class="section section--alt section--line" id="services">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.services.heading }}</h2>
+      <p class="lead">{{ c.services.sub }}</p>
+    </div>
+
+    <div class="grid grid--2" data-dim>
+      {% for s in c.services["items"] %}
+      <article class="card card--hover svc" data-reveal data-d="{{ loop.index }}" id="{{ s.icon }}">
+        <span class="svc__ico">{% include "icons/" + s.icon + ".html" %}</span>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.copy }}</p>
+        <ul class="svc__list">
+          {% for pt in s.points %}
+          <li>{{ ch.check(12) }}<span>{{ pt }}</span></li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ 7. THE OFFER ============ #}
+<section class="section" id="teardown">
+  <div class="wrap wrap--wide">
+    <div class="offer">
+      <div class="offer__copy" data-reveal>
+        <p class="eyebrow eyebrow--brand">{{ c.offer.eyebrow }}</p>
+        <h2 class="t-h2">{{ c.offer.heading }}</h2>
+        <p class="lead">{{ c.offer.sub }}</p>
+        <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="offer">
+          {{ c.offer.cta }}{{ ch.arrow(16) }}
+        </a>
+        <p class="fine offer__gate">{{ c.offer.gate }}</p>
+      </div>
+
+      <div class="offer__doc" data-reveal data-d="2">
+        <div class="win">
+          <div class="win__bar">
+            <span class="win__dots"><i></i><i></i><i></i></span>
+            <span class="win__url">{{ c.offer.name }}.pdf</span>
+            <span class="win__tag">Free</span>
+          </div>
+          <ol class="offer__list">
+            {% for item in c.offer.contents %}
+            <li>
+              <span class="offer__n">{{ "%02d"|format(loop.index) }}</span>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+          <p class="adm__note"><b>{{ c.offer.guarantee }}</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ============ 8. PROCESS ============ #}
+<section class="section section--alt section--line" id="process">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.process.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.process.heading }}</h2>
+    </div>
+
+    <div class="grid grid--3" data-dim>
+      {% for s in c.process.steps %}
+      <div class="step" data-reveal data-d="{{ loop.index }}">
+        <span class="step__n">{{ s.n }} &middot; {{ s.time }}</span>
+        <h3 class="t-h3">{{ s.h }}</h3>
+        <p>{{ s.p }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ 9. TESTIMONIALS ============ #}
+<section class="section" id="clients">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.testimonials.heading }}</h2>
+    </div>
+    <div class="grid grid--3" data-dim>
+      {% for t in c.testimonials["items"] %}
+        {% if t.get("placeholder") %}
+        <div class="card quote quote--empty" data-reveal data-d="{{ loop.index }}">
+          <p class="quote__pending">Awaiting client approval</p>
+          <p class="fine">{{ t.hint }}</p>
+        </div>
+        {% else %}
+        <figure class="card quote" data-reveal data-d="{{ loop.index }}">
+          <blockquote class="quote__text">{{ t.quote }}</blockquote>
+          <figcaption class="quote__who">
+            {% if t.get("photo") %}<img class="quote__avatar" src="{{ t.photo }}" alt="">
+            {% else %}<span class="quote__avatar quote__avatar--initials">{{ t.initials }}</span>{% endif %}
+            <span>
+              <span class="quote__name">{{ t.name }}</span><br>
+              <span class="quote__role">{{ t.role }}{% if t.get("company") %}, {{ t.company }}{% endif %}</span>
+            </span>
+          </figcaption>
+        </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ 10. WHO IT IS NOT FOR ============ #}
+<section class="section section--invert" id="fit">
+  <div class="wrap wrap--wide">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.notfor.heading }}</h2>
+      <p class="lead">{{ c.notfor.sub }}</p>
+    </div>
+    <div class="grid grid--2" data-dim>
+      {% for n in c.notfor["items"] %}
+      <div class="notfor__item" data-reveal data-d="{{ loop.index }}">
+        <span class="notfor__x">{{ ch.cross(13) }}</span>
+        <div>
+          <h3 class="t-h3">{{ n.h }}</h3>
+          <p>{{ n.p }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ 11. FAQ ============ #}
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <p class="eyebrow eyebrow--brand">{{ c.faq.eyebrow }}</p>
+      <h2 class="t-h2">{{ c.faq.heading }}</h2>
+    </div>
+    <div class="faq" data-faq data-reveal data-d="1">
+      {% for f in c.faq["items"] %}
+      <div class="faq__item">
+        <h3>
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-{{ loop.index }}">
+            <span>{{ f.q }}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" id="faq-{{ loop.index }}">
+          <div class="faq__a-inner"><p>{{ f.a }}</p></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for f in c.faq["items"] %}
+    {"@type":"Question","name":{{ f.q|tojson }},
+     "acceptedAnswer":{"@type":"Answer","text":{{ f.a|tojson }}}}{{ "," if not loop.last }}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}

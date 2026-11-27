@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="phead">
+  <div class="wrap wrap--wide phead__inner">
+    <p class="eyebrow eyebrow--brand">Legal</p>
+    <h1>Terms of Service</h1>
+    <p class="lead">The terms that govern your use of this website.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <p class="fine">Last updated {{ site.year }}.</p>
+
+      <h2>Use of this site</h2>
+      <p>This website is provided by Peak Media for information about our services. By using it you agree to these terms. If you do not agree, please do not use the site.</p>
+
+      <h2>No guarantee of results</h2>
+      <p>Any performance figures, case examples or dashboard visuals shown on this site describe specific situations and time periods. They are not a promise or guarantee of the results you would get. Advertising outcomes depend on your offer, your margins, your creative, your market and conditions on the advertising platforms, none of which are fully within our control. Visuals labelled as sample or illustrative data are design layouts and do not represent any client's actual results.</p>
+
+      <h2>No professional advice</h2>
+      <p>Content on this site is general information, not legal, financial, tax or accounting advice. The free teardown is our opinion of your advertising, offered without charge and without warranty.</p>
+
+      <h2>Enquiries and the free teardown</h2>
+      <p>Submitting a form creates no obligation on either side. We may decline to prepare a teardown or to take on an engagement for any reason. Any engagement between us is governed by a separate written agreement, and in the event of any conflict that agreement controls over these terms.</p>
+
+      <h2>Intellectual property</h2>
+      <p>The content, design and code of this site belong to Peak Media. Third party names, logos and trademarks shown on this site belong to their respective owners and are used to identify those parties. Their appearance does not imply endorsement of Peak Media by them unless stated.</p>
+
+      <h2>Third party links</h2>
+      <p>This site may link to websites we do not control. We are not responsible for their content or their privacy practices.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the maximum extent permitted by law, Peak Media is not liable for any indirect or consequential loss arising from your use of this website or your reliance on information published on it.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms. The version published here is the one that applies.</p>
+
+      <h2>Contact</h2>
+      <p>Peak Media, {{ site.address }}. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+      <h2 style="color:var(--warn)">Note before this goes live</h2>
+      <p class="fine">Drafted to match what this site actually claims and does. Not legal advice and not reviewed by a lawyer. Have counsel check it before launch, and add a governing law and dispute resolution clause for Minnesota if you want one.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

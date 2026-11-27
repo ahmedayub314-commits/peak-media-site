@@ -1,0 +1,62 @@
+<footer class="ftr">
+  <div class="wrap wrap--wide">
+
+    <div class="ftr__cta">
+      <div class="ftr__cta-text">
+        <p class="eyebrow eyebrow--brand">{{ c.footer.cta_eyebrow }}</p>
+        <h2 class="t-h2">{{ c.footer.cta_heading }}</h2>
+        <p class="lead">{{ c.footer.cta_sub }}</p>
+      </div>
+      <div class="ftr__cta-action">
+        <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="footer">
+          {{ c.footer.cta_button }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+        <p class="fine">{{ c.footer.cta_fine }}</p>
+      </div>
+    </div>
+
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        {% include "logo.html" %}
+        <p class="fine ftr__blurb">{{ c.footer.blurb }}</p>
+        <div class="ftr__badges">
+          {% for b in c.badges %}
+          <span class="pill" title="{{ b.note }}">{{ b.label }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% for col in c.footer.columns %}
+      <div class="ftr__col">
+        <h3 class="ftr__col-h">{{ col.heading }}</h3>
+        <ul>
+          {% for l in col.links %}
+          <li><a href="{{ l.href }}">{{ l.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+
+      <div class="ftr__col">
+        <h3 class="ftr__col-h">Contact</h3>
+        <ul>
+          <li><a href="tel:{{ site.phone_href }}">{{ site.phone_display }}</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li class="muted">{{ site.address }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr__base">
+      <p class="fine">
+        &copy; {% if site.founded_year %}{{ site.founded_year }}&nbsp;&ndash;&nbsp;{% endif %}{{ site.year }}
+        {{ site.legal_name }}. All rights reserved.
+      </p>
+      <p class="fine ftr__legal">{{ c.footer.disclaimer }}</p>
+    </div>
+  </div>
+</footer>

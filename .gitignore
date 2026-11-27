@@ -1,0 +1,10 @@
+.venv/
+dist/
+.dist-stage/
+.dist-old/
+.build.lock
+_fonts-ttf/
+__pycache__/
+.DS_Store
+.env
+node_modules/

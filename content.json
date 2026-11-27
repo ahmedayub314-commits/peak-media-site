@@ -1,0 +1,1105 @@
+{
+  "_README": "SINGLE SOURCE OF TRUTH. Edit this file, run `python build.py`, done. Anything marked \"placeholder\": true renders a visible 'awaiting real content' state instead of fake proof. Replace it, don't invent it.",
+  "site": {
+    "name": "Peak Media",
+    "legal_name": "Peak Media",
+    "url": "https://peakmediausa.com",
+    "theme": "dark",
+    "year": 2026,
+    "phone_display": "(612) 000-0000",
+    "phone_href": "+16120000000",
+    "email": "hello@peakmediausa.com",
+    "address": "Minneapolis, Minnesota",
+    "tracking": {
+      "ga4_id": "",
+      "google_ads_id": "",
+      "meta_pixel_id": "",
+      "_note": "Fill these three and every page auto-fires PageView, CTAClick, generate_lead + Lead. Empty = tags omitted entirely, no broken script tags."
+    },
+    "form_endpoint": "",
+    "_form_note": "Leave blank to use Netlify Forms (data-netlify). Or paste a Formspark/Basin/Formspree URL.",
+    "schema_json": "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"Peak Media\",\"description\":\"Performance marketing agency managing Meta and Google ad accounts for ecommerce and DTC brands.\",\"url\":\"https://peakmediausa.com\",\"areaServed\":\"US\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Minneapolis\",\"addressRegion\":\"MN\",\"addressCountry\":\"US\"},\"knowsAbout\":[\"Meta Ads\",\"Google Ads\",\"Conversion Rate Optimization\",\"Paid Social\"]}",
+    "founded_year": "",
+    "retainer_floor": "",
+    "response_promise": "A senior strategist replies within one business day.",
+    "emails": {
+      "new_business": "hello@peakmediausa.com",
+      "careers": "",
+      "press": ""
+    },
+    "street_address": "",
+    "calendar_url": "",
+    "_calendar_note": "Paste the Calendly / SavvyCal / HubSpot Meetings embed URL. Use a POOLED round-robin link covering you and anyone else who takes these calls: pooled availability books far better than one person's calendar. Leave blank and the confirmation page shows the written next-steps instead.",
+    "demo_mode": true,
+    "_demo_note": "DEMO CONTENT IS LIVE. Every item flagged \"demo\": true is invented for the walkthrough and must be replaced with Khalid's real, consented material before launch. `python build.py --production` refuses to compile while this is true."
+  },
+  "nav": {
+    "cta_label": "Apply to work with us",
+    "primary": [
+      {
+        "label": "Results",
+        "href": "/results.html"
+      },
+      {
+        "label": "Services",
+        "href": "/services.html"
+      },
+      {
+        "label": "Process",
+        "href": "/#process"
+      },
+      {
+        "label": "About",
+        "href": "/about.html"
+      }
+    ],
+    "cta_short": "Free teardown"
+  },
+  "badges": [
+    {
+      "label": "Meta Business Partner",
+      "note": "Verify the listing is still active before launch."
+    },
+    {
+      "label": "Shopify Partner",
+      "note": "Verify the listing is still active before launch."
+    }
+  ],
+  "hero": {
+    "eyebrow": "For ecommerce brands spending $10k+ a month on ads",
+    "headline_a": "Meta and Google will both take credit",
+    "headline_b": "for the same sale.",
+    "sub": "That is why your reported ROAS looks healthy and your bank balance does not move. Peak Media runs both accounts against one blended number, and hands you the same dashboard we make decisions from.",
+    "cta_primary": "Apply to work with us",
+    "cta_secondary": "See what we look at first",
+    "field_label": "Your store URL",
+    "field_placeholder": "yourstore.com",
+    "field_button": "Get a free teardown",
+    "field_hint": "We pull your public ad activity and landing pages before we ever speak. One field now, three quick questions on the next page.",
+    "trust": [
+      "Month to month. No long contracts.",
+      "You own every ad account, pixel and audience.",
+      "If we cannot beat your current numbers, we say so."
+    ]
+  },
+  "statband": [
+    {
+      "value": 4500000,
+      "fmt": "money",
+      "dp": 1,
+      "label": "Ad spend managed",
+      "sub": "Across Meta and Google"
+    },
+    {
+      "value": 100000,
+      "fmt": "money",
+      "dp": 0,
+      "label": "Peak daily spend",
+      "sub": "On a single account, profitably"
+    },
+    {
+      "value": 10,
+      "fmt": "num",
+      "suffix": "+",
+      "label": "Years operating",
+      "sub": "Independent, Minneapolis based"
+    },
+    {
+      "value": 15,
+      "fmt": "num",
+      "suffix": "",
+      "label": "People on the team",
+      "sub": "Buyers, creative and CRO"
+    }
+  ],
+  "statband_note": "Peak Media's own figures. Every one is confirmed before launch and kept current.",
+  "proof": {
+    "eyebrow": "The mechanism",
+    "heading": "One number reporting.",
+    "sub": "Most agencies send a monthly slide deck built from whichever metric flattered them. You get the live view instead: what went in, what came back, what changed this week, and what we are doing about it. Same screen we use, no edit pass.",
+    "points": [
+      {
+        "h": "Blended, not attributed",
+        "p": "Total spend against total revenue. Platform ROAS is a diagnostic, never the headline."
+      },
+      {
+        "h": "Server side tracking in week one",
+        "p": "Conversions API and Google enhanced conversions wired properly, because the pixel alone has been lying since iOS 14."
+      },
+      {
+        "h": "Creative pipeline, not creative luck",
+        "p": "New angles ship before the current ones fatigue, so scaling never waits on a shoot."
+      },
+      {
+        "h": "You keep everything",
+        "p": "Accounts, pixel, audiences, creative and history stay yours. Nothing follows us out the door."
+      }
+    ],
+    "dashboard": {
+      "account": "Client account",
+      "initials": "CA",
+      "meta": "Meta Ads · Last 30 days",
+      "range": "Oct 27 – Nov 25",
+      "kpis": [
+        {
+          "label": "Amount spent",
+          "value": "$48,920",
+          "delta": "+12.4%",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "Purchase ROAS",
+          "value": "3.84",
+          "delta": "+0.41",
+          "dir": "up",
+          "good": true
+        },
+        {
+          "label": "Cost per purchase",
+          "value": "$31.07",
+          "delta": "-18.2%",
+          "dir": "down",
+          "good": true
+        },
+        {
+          "label": "Purchases",
+          "value": "1,574",
+          "delta": "+37.6%",
+          "dir": "up",
+          "good": true
+        }
+      ],
+      "series": {
+        "revenue": [
+          41,
+          44,
+          43,
+          49,
+          52,
+          50,
+          57,
+          61,
+          58,
+          66,
+          71,
+          69,
+          78,
+          83,
+          81,
+          89,
+          94,
+          92,
+          101,
+          108,
+          105,
+          114,
+          121,
+          118,
+          128,
+          136,
+          133,
+          144,
+          152,
+          149
+        ],
+        "spend": [
+          14,
+          15,
+          15,
+          16,
+          17,
+          16,
+          18,
+          19,
+          18,
+          20,
+          21,
+          21,
+          23,
+          24,
+          23,
+          25,
+          27,
+          26,
+          28,
+          30,
+          29,
+          31,
+          33,
+          32,
+          34,
+          36,
+          35,
+          38,
+          40,
+          39
+        ]
+      },
+      "rows": [
+        {
+          "name": "Prospecting – Broad – UGC v4",
+          "state": "active",
+          "spend": "$18,440",
+          "roas": "4.12",
+          "cpa": "$28.90",
+          "ctr": "2.41%",
+          "purchases": "638"
+        },
+        {
+          "name": "Retargeting – 30d ATC",
+          "state": "active",
+          "spend": "$7,105",
+          "roas": "6.88",
+          "cpa": "$14.22",
+          "ctr": "3.90%",
+          "purchases": "500"
+        },
+        {
+          "name": "Advantage+ Shopping",
+          "state": "active",
+          "spend": "$16,980",
+          "roas": "3.21",
+          "cpa": "$38.60",
+          "ctr": "1.88%",
+          "purchases": "440"
+        },
+        {
+          "name": "Prospecting – Interest stack",
+          "state": "learn",
+          "spend": "$4,210",
+          "roas": "2.04",
+          "cpa": "$52.10",
+          "ctr": "1.42%",
+          "purchases": "81"
+        },
+        {
+          "name": "Creative test – Static angle B",
+          "state": "off",
+          "spend": "$2,185",
+          "roas": "1.18",
+          "cpa": "$88.40",
+          "ctr": "0.96%",
+          "purchases": "25"
+        }
+      ],
+      "note": "Sample reporting layout. Figures and account names are fictitious. No real association is intended or inferred.",
+      "health": [
+        {
+          "label": "Impressions",
+          "value": "2,655,400"
+        },
+        {
+          "label": "Clicks",
+          "value": "64,000"
+        },
+        {
+          "label": "CTR (all)",
+          "value": "2.41%"
+        },
+        {
+          "label": "CPM",
+          "value": "$18.42"
+        }
+      ]
+    },
+    "points_heading": "What that means week to week"
+  },
+  "screenshots": {
+    "eyebrow": "Receipts",
+    "heading": "The four screens every client gets.",
+    "sub": "Client names are blurred because these are live accounts under NDA. On a call we walk through them unblurred, and we will put the brand on the line if you want to hear it from them instead of us.",
+    "demo": true,
+    "panels": [
+      {
+        "platform": "Meta Ads Manager",
+        "initials": "MA",
+        "tone": "viz-1",
+        "range": "Last 30 days",
+        "account": "Account 1 of 4",
+        "metrics": [
+          {
+            "l": "Amount spent",
+            "v": "$48,920"
+          },
+          {
+            "l": "Purchase ROAS",
+            "v": "3.89"
+          },
+          {
+            "l": "Cost per purchase",
+            "v": "$29.05"
+          },
+          {
+            "l": "CTR (all)",
+            "v": "2.41%"
+          },
+          {
+            "l": "CPM",
+            "v": "$18.42"
+          },
+          {
+            "l": "Frequency",
+            "v": "1.78"
+          }
+        ],
+        "series": [
+          38,
+          41,
+          40,
+          46,
+          49,
+          47,
+          54,
+          58,
+          55,
+          63,
+          68,
+          66,
+          75,
+          80,
+          78,
+          86,
+          91,
+          89
+        ]
+      },
+      {
+        "platform": "Google Ads",
+        "initials": "GA",
+        "tone": "viz-4",
+        "range": "Last 30 days",
+        "account": "Search and Shopping",
+        "metrics": [
+          {
+            "l": "Cost",
+            "v": "$21,340"
+          },
+          {
+            "l": "Conv. value / cost",
+            "v": "4.62"
+          },
+          {
+            "l": "Cost / conv.",
+            "v": "$24.80"
+          },
+          {
+            "l": "Conv. rate",
+            "v": "5.83%"
+          },
+          {
+            "l": "Avg. CPC",
+            "v": "$1.45"
+          },
+          {
+            "l": "Search impr. share",
+            "v": "71.4%"
+          }
+        ],
+        "series": [
+          22,
+          24,
+          23,
+          27,
+          29,
+          28,
+          31,
+          34,
+          33,
+          37,
+          40,
+          38,
+          43,
+          46,
+          45,
+          49,
+          52,
+          51
+        ]
+      },
+      {
+        "platform": "Shopify",
+        "initials": "SH",
+        "tone": "up",
+        "range": "Last 30 days",
+        "account": "Online store",
+        "metrics": [
+          {
+            "l": "Total sales",
+            "v": "$287,410"
+          },
+          {
+            "l": "Orders",
+            "v": "2,946"
+          },
+          {
+            "l": "Average order value",
+            "v": "$97.56"
+          },
+          {
+            "l": "Sessions",
+            "v": "91,203"
+          },
+          {
+            "l": "Conversion rate",
+            "v": "3.23%"
+          },
+          {
+            "l": "Returning customer rate",
+            "v": "28.4%"
+          }
+        ],
+        "series": [
+          60,
+          64,
+          62,
+          70,
+          74,
+          72,
+          81,
+          86,
+          84,
+          93,
+          99,
+          97,
+          108,
+          115,
+          112,
+          123,
+          130,
+          128
+        ]
+      },
+      {
+        "platform": "Triple Whale",
+        "initials": "TW",
+        "tone": "viz-3",
+        "range": "Last 30 days",
+        "account": "Blended view",
+        "metrics": [
+          {
+            "l": "Blended MER",
+            "v": "4.09"
+          },
+          {
+            "l": "Total ad spend",
+            "v": "$70,260"
+          },
+          {
+            "l": "New customer CAC",
+            "v": "$41.18"
+          },
+          {
+            "l": "Contribution margin",
+            "v": "32.6%"
+          },
+          {
+            "l": "New vs returning",
+            "v": "64 / 36"
+          },
+          {
+            "l": "Net profit",
+            "v": "$61,840"
+          }
+        ],
+        "series": [
+          44,
+          47,
+          46,
+          52,
+          55,
+          53,
+          60,
+          64,
+          62,
+          69,
+          74,
+          72,
+          80,
+          85,
+          83,
+          91,
+          97,
+          95
+        ]
+      }
+    ],
+    "note": "Sample reporting layout. Figures and account names are fictitious. No real association is intended or inferred."
+  },
+  "problem": {
+    "eyebrow": "The honest version",
+    "heading": "You probably don't need another agency. You need the account run properly.",
+    "before_h": "What you're living with",
+    "after_h": "What changes in 30 days",
+    "before": [
+      "A monthly PDF full of impressions and reach, and no answer to whether you made money.",
+      "Creative that stopped working six weeks ago and nobody rebuilt it.",
+      "A twelve month contract signed before anyone looked at the account.",
+      "An account manager who forwards your questions to someone you've never met.",
+      "Tracking that broke after iOS and was never properly fixed."
+    ],
+    "after": [
+      "One number at the top of every report: what you spent, and what came back.",
+      "A creative pipeline that ships new angles before the current ones fatigue.",
+      "Month to month. You leave whenever it stops working.",
+      "You talk to the person actually inside the account.",
+      "Conversions API and server-side tracking wired up properly in week one."
+    ]
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "Four things, done properly.",
+    "sub": "We don't sell every channel. We sell the two that move DTC revenue, the creative that feeds them, and the site work that stops you wasting the clicks.",
+    "items": [
+      {
+        "icon": "meta",
+        "name": "Meta Ads",
+        "copy": "Facebook and Instagram, structured for scale rather than for a screenshot. Rapid creative testing, clean account architecture, and spend that moves toward what's working without resetting learning every week.",
+        "points": [
+          "Account restructure in week one",
+          "Weekly creative testing cadence",
+          "Advantage+ and manual run side by side",
+          "Conversions API and server-side events"
+        ]
+      },
+      {
+        "icon": "google",
+        "name": "Google Ads",
+        "copy": "Search, Shopping, Performance Max and YouTube. We go after demand that already exists before we pay to create new demand, and we keep brand terms from quietly eating the budget.",
+        "points": [
+          "Search and Shopping built separately",
+          "PMax with proper asset-group control",
+          "Negative keyword hygiene, weekly",
+          "Feed work, not just bid work"
+        ]
+      },
+      {
+        "icon": "cro",
+        "name": "Conversion Rate Optimisation",
+        "copy": "The cheapest media buy is the traffic you already paid for. We rebuild landing pages and checkout flows so the same spend returns more, then test it properly instead of guessing.",
+        "points": [
+          "Landing pages built for the ad, not the brand deck",
+          "Mobile-first, because the traffic is",
+          "Checkout and form friction audit",
+          "Tests run long enough to mean something"
+        ]
+      },
+      {
+        "icon": "consult",
+        "name": "Peak Consulting",
+        "copy": "For teams who want to run it in house. You get the same playbooks, account structures and creative briefs we use, plus someone to check your work before you spend into a mistake.",
+        "points": [
+          "Account audit and written plan",
+          "Hiring and team structure",
+          "Creative brief templates",
+          "Ongoing review calls"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "What happens after you click",
+    "heading": "Three steps. No pitch deck.",
+    "sub": "",
+    "steps": [
+      {
+        "n": "01",
+        "h": "You send the URL",
+        "p": "One field. We pull your public ad activity, your landing pages and whatever we can see from the outside.",
+        "time": "2 minutes"
+      },
+      {
+        "n": "02",
+        "h": "We do the work first",
+        "p": "We write the teardown before the call, so the call is a conversation about your account rather than a discovery questionnaire. You meet a senior strategist, not a salesperson.",
+        "time": "Within 1 business day"
+      },
+      {
+        "n": "03",
+        "h": "We both decide",
+        "p": "If we think we can beat your current numbers we tell you what it costs and what month one looks like. If we do not, we say so and point you somewhere better.",
+        "time": "45 minute call"
+      }
+    ]
+  },
+  "notfor": {
+    "eyebrow": "Fit",
+    "heading": "Who this is not for.",
+    "sub": "Saying it here saves us both a call.",
+    "items": [
+      {
+        "h": "You are spending under $10k a month",
+        "p": "Our fee would not pay for itself yet. Do it in house for another quarter and come back when the spend justifies the help."
+      },
+      {
+        "h": "You need leads this week",
+        "p": "Paid media compounds. The first 30 days are usually rebuilding structure and tracking, not scaling."
+      },
+      {
+        "h": "Nobody can supply product or a point of view",
+        "p": "We make creative, but we cannot invent a brand. If there is no product photography and no opinion, ads will not fix it."
+      },
+      {
+        "h": "You want an agency that agrees with you",
+        "p": "Sometimes the problem is the offer or the margin rather than the ads, and we will say so on the first call."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "In their words",
+    "heading": "What the people in the account say.",
+    "sub": "",
+    "items": [
+      {
+        "demo": true,
+        "quote": "We had three agencies before Peak and all of them sent a deck. Khalid sent the account. First time I could answer my own board's question about what the ads actually returned.",
+        "name": "Marisa Devlin",
+        "role": "Founder",
+        "company": "Lumen & Co.",
+        "initials": "MD"
+      },
+      {
+        "demo": true,
+        "quote": "They told us in the first call that our margin could not carry paid at the price we were running. Nobody had said that out loud before. We fixed the offer first and the ads worked after.",
+        "name": "Owen Brackett",
+        "role": "Head of Growth",
+        "company": "Northbound",
+        "initials": "OB"
+      },
+      {
+        "demo": true,
+        "quote": "Month to month made it easy to say yes and it is the reason we are still here two years later. Lucas is in the account every day and I have never once been handed to an account manager.",
+        "name": "Priya Raman",
+        "role": "Ecommerce Director",
+        "company": "Oleander Skin",
+        "initials": "PR"
+      }
+    ]
+  },
+  "clients": {
+    "eyebrow": "Accounts we run",
+    "heading": "Brands currently in the account.",
+    "demo": true,
+    "logos": [
+      {
+        "name": "Lumen & Co."
+      },
+      {
+        "name": "Northbound"
+      },
+      {
+        "name": "Oleander"
+      },
+      {
+        "name": "Verdant Supply"
+      },
+      {
+        "name": "Harrow & Pine"
+      },
+      {
+        "name": "Studio Mirth"
+      },
+      {
+        "name": "Belmont Roasters"
+      },
+      {
+        "name": "Atlas Field Co."
+      }
+    ],
+    "_note": "Each entry: {\"name\": \"Brand\"} renders a wordmark, or add \"img\": \"/assets/clients/brand.svg\" for a real logo file."
+  },
+  "team": {
+    "eyebrow": "Who you'd work with",
+    "heading": "A team of 15, and you'll know the three who touch your account.",
+    "sub": "Peak Media is based in Minneapolis. You talk to the people inside the account, not to a layer in front of them.",
+    "members": [
+      {
+        "name": "Khalid",
+        "role": "Founder / CEO",
+        "bio": "Runs strategy and sits on every account review.",
+        "placeholder_photo": true
+      },
+      {
+        "name": "Josh",
+        "role": "Senior Advisor",
+        "bio": "Offer, margin and the uncomfortable questions.",
+        "placeholder_photo": true
+      },
+      {
+        "name": "Lucas",
+        "role": "Lead Media Buyer",
+        "bio": "Hands on the account daily, Meta and Google.",
+        "placeholder_photo": true
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "The uncomfortable questions",
+    "heading": "What your CFO is going to ask.",
+    "items": [
+      {
+        "q": "What does it cost?",
+        "a": "A flat monthly management fee. No percentage of spend, because charging more when you spend more is a conflict of interest we would rather not have. You get the exact number inside the free teardown, before any call, so you can rule us out on price without sitting through a pitch."
+      },
+      {
+        "q": "Do we have to sign a long contract?",
+        "a": "No. Month to month from the first month. It renews automatically while it is working and you can give notice whenever it is not. We would rather earn the next month than enforce the eleventh."
+      },
+      {
+        "q": "Who owns the ad accounts and the data?",
+        "a": "You do. We work inside your Business Manager and your Google Ads account, never ours. If we part ways you keep the accounts, the pixel, the audiences, the creative and the full history. Nothing follows us out the door, and you never have to ask us for access to your own data."
+      },
+      {
+        "q": "How long until we see something?",
+        "a": "Weeks one to four are usually rebuilding: account structure, server side tracking, and getting a creative pipeline running. Meaningful movement normally shows in month two and compounds in month three. Anybody promising week one results is either lucky or lying, and you should ask them which."
+      },
+      {
+        "q": "Who actually does the work?",
+        "a": "The person on your call is the person in your account. The team is fifteen people, not a hundred and fifty, so there is no account management layer forwarding your questions to someone you have never met."
+      },
+      {
+        "q": "What if it does not work?",
+        "a": "You leave, and you take everything with you. That is what month to month is for. Before that happens we would normally have told you ourselves, because an account that is not working is more expensive for us in time than it is for you in fee."
+      },
+      {
+        "q": "How do you measure success?",
+        "a": "Blended: total ad spend against total revenue in the window, reconciled against what your store actually banked. Platform ROAS is a diagnostic we use to find problems, not the number we report to you."
+      },
+      {
+        "q": "What kinds of business do you work with?",
+        "a": "Mostly ecommerce and DTC. Historically fashion, jewellery, fitness and information products. The common thread is not the category, it is whether the margin can carry paid acquisition and whether somebody can supply creative."
+      }
+    ]
+  },
+  "footer": {
+    "cta_eyebrow": "Next step",
+    "cta_heading": "Send us the URL. We will do the work before the call.",
+    "cta_sub": "One field to start, then three quick questions. You keep the teardown whether or not we end up working together.",
+    "cta_button": "Get your free teardown",
+    "cta_fine": "No obligation, no pitch deck. If we are not a fit we will say so and point you somewhere better.",
+    "blurb": "Peak Media is a performance marketing agency in Minneapolis, Minnesota. We run Meta and Google ad accounts for ecommerce and DTC brands.",
+    "columns": [
+      {
+        "heading": "Agency",
+        "links": [
+          {
+            "label": "Results",
+            "href": "/results.html"
+          },
+          {
+            "label": "Services",
+            "href": "/services.html"
+          },
+          {
+            "label": "About",
+            "href": "/about.html"
+          },
+          {
+            "label": "Apply",
+            "href": "/apply.html"
+          }
+        ]
+      },
+      {
+        "heading": "Services",
+        "links": [
+          {
+            "label": "Meta Ads",
+            "href": "/services.html#meta"
+          },
+          {
+            "label": "Google Ads",
+            "href": "/services.html#google"
+          },
+          {
+            "label": "CRO",
+            "href": "/services.html#cro"
+          },
+          {
+            "label": "Peak Consulting",
+            "href": "/services.html#consulting"
+          }
+        ]
+      },
+      {
+        "heading": "Legal",
+        "links": [
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy.html"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "/terms.html"
+          }
+        ]
+      }
+    ],
+    "disclaimer": "Dashboard visuals marked as sample data are design layouts, not client results. Where a client result is shown, the baseline, the window and how it was measured are stated with the figure."
+  },
+  "pages": {
+    "index": {
+      "title": "Peak Media | Meta & Google Ads Agency in Minneapolis",
+      "description": "Peak Media is a Minneapolis performance marketing agency running Meta and Google ad accounts for ecommerce and DTC brands. Month to month, no long contracts.",
+      "path": "/"
+    },
+    "apply": {
+      "title": "Apply to work with us | Peak Media",
+      "description": "Five questions, about ninety seconds. Tell us what you're spending and what it's returning, and we'll look at the account before the call.",
+      "path": "/apply.html",
+      "body_class": "page-apply"
+    },
+    "services": {
+      "title": "Services | Peak Media",
+      "description": "Meta Ads, Google Ads, Conversion Rate Optimisation and consulting for ecommerce and DTC brands.",
+      "path": "/services.html"
+    },
+    "results": {
+      "title": "Results | Peak Media",
+      "description": "How Peak Media reports on paid media, and what clients actually see.",
+      "path": "/results.html"
+    },
+    "about": {
+      "title": "About | Peak Media",
+      "description": "Peak Media is a performance marketing agency in Minneapolis, Minnesota.",
+      "path": "/about.html"
+    },
+    "thank-you": {
+      "title": "Application received | Peak Media",
+      "description": "Your application reached Peak Media. Here is what happens next and when you should expect to hear from a senior strategist.",
+      "path": "/thank-you.html",
+      "noindex": true
+    },
+    "privacy": {
+      "title": "Privacy Policy | Peak Media",
+      "description": "How Peak Media collects, uses and protects information submitted through this website, including advertising attribution data and third party tracking.",
+      "path": "/privacy.html"
+    },
+    "terms": {
+      "title": "Terms of Service | Peak Media",
+      "description": "The terms governing use of the Peak Media website, including how performance figures and sample dashboard visuals on this site should be read.",
+      "path": "/terms.html"
+    }
+  },
+  "gap": {
+    "eyebrow": "Sound familiar",
+    "heading": "Three dashboards, three answers, one bank account.",
+    "sub": "Each platform is measured on its own contribution, so each one claims the sale. Add the reported numbers up and they come to more revenue than actually landed. The difference is not a rounding error, it is the budget you cannot account for.",
+    "claims": [
+      {
+        "src": "Meta Ads Manager",
+        "value": 2840000,
+        "tone": "viz-1"
+      },
+      {
+        "src": "Google Ads",
+        "value": 1960000,
+        "tone": "viz-4"
+      }
+    ],
+    "claims_label": "What the platforms reported",
+    "actual_src": "Shopify",
+    "actual_label": "What the store actually banked",
+    "actual_value": 3100000,
+    "overlap_label": "Claimed twice",
+    "gap_note": "Illustrative example. Figures are fictitious and are not client data.",
+    "payoff": "We do not try to win that argument. We report blended: total spend against total revenue in the window, reconciled against what your store actually banked. One number, and it is the one your accountant already uses."
+  },
+  "offer": {
+    "eyebrow": "Before you commit to anything",
+    "name": "The Peak Teardown",
+    "heading": "A free teardown of your account, whether you hire us or not.",
+    "sub": "Not a sales deck with your logo pasted on it. We look at what you are actually running and write up what we would change in the first 30 days, with the reasoning attached.",
+    "contents": [
+      "Every ad you are currently running, pulled from the Meta Ad Library, with the angles you are missing.",
+      "Where your account structure is resetting learning and costing you delivery.",
+      "A tracking audit: what your pixel is missing and what that is doing to your reported ROAS.",
+      "The landing page a cold visitor actually sees, scored against the ad that sent them.",
+      "Three competitors, what they are spending on and how long they have run it.",
+      "What we would charge and what we would do first. Pricing is in the document."
+    ],
+    "guarantee": "Whether you hire us or not, you keep the teardown.",
+    "gate": "We run these by hand, so we do them for brands we think we can actually help. If that is not you, we will say so quickly rather than waste the call.",
+    "cta": "Get your free teardown"
+  },
+  "apply": {
+    "eyebrow": "Free teardown",
+    "heading": "Tell us what we are looking at.",
+    "sub": "Three steps, about sixty seconds. The first two are a single tap each. We write the teardown before we speak, so the call is about your account instead of a discovery questionnaire.",
+    "submit": "Send me the teardown",
+    "privacy": "Your details go to Peak Media and nowhere else. No list, no resale, no spam.",
+    "steps": [
+      {
+        "h": "What do you most want fixed?",
+        "sub": "One tap. It tells us what to look at first."
+      },
+      {
+        "h": "What are you spending on ads?",
+        "sub": "This is the honest filter. It decides whether we can help you at all."
+      },
+      {
+        "h": "Where do we send the teardown?",
+        "sub": "A senior strategist reads every one of these personally."
+      }
+    ],
+    "spend_options": [
+      "Not sure yet",
+      "Under $10k / month",
+      "$10k to $25k / month",
+      "$25k to $75k / month",
+      "$75k to $200k / month",
+      "Over $200k / month"
+    ],
+    "goal_options": [
+      "Scale spend without ROAS collapsing",
+      "Fix tracking and attribution",
+      "Creative keeps fatiguing",
+      "Cost per acquisition is climbing",
+      "Launching a new product or market",
+      "Replacing our current agency"
+    ],
+    "aside_h": "What happens next",
+    "aside_steps": [
+      {
+        "h": "We look before we call",
+        "p": "Your ad library, your landing pages and your public footprint, by hand."
+      },
+      {
+        "h": "You get the document",
+        "p": "Written findings and what we would change in the first 30 days, including what we would charge."
+      },
+      {
+        "h": "A 45 minute call",
+        "p": "With the person who would run the account, not a salesperson."
+      }
+    ],
+    "aside_trust": [
+      "You keep the teardown whether you hire us or not.",
+      "No long contract, ever. Month to month from month one.",
+      "If we cannot beat your current numbers we will say so."
+    ],
+    "step_labels": [
+      "Your goal",
+      "Your spend",
+      "Where to send it"
+    ],
+    "spend_hint": "We ask because it is the one number that decides fit. Under $10k a month our fee would not pay for itself yet, and we would rather tell you that now than on a call.",
+    "manager_options": [
+      "In house",
+      "Another agency",
+      "A freelancer",
+      "Nobody right now"
+    ],
+    "manager_hint": "No wrong answer. It tells us what shape the account is likely to be in.",
+    "detail_hint": "What you have tried, what broke, or what good would look like in 90 days."
+  },
+  "thankyou": {
+    "heading": "Got it. We are already looking.",
+    "sub": "Your application landed. Here is exactly what happens from here, so you are not left wondering.",
+    "steps": [
+      {
+        "n": "01",
+        "h": "Within one business day",
+        "p": "A senior strategist reviews your account by hand and writes the teardown. If anything is unclear we will email you first rather than guess."
+      },
+      {
+        "n": "02",
+        "h": "The document arrives",
+        "p": "Written findings, what we would change in the first 30 days, and what we would charge. Yours to keep either way."
+      },
+      {
+        "n": "03",
+        "h": "We book the call if it makes sense",
+        "p": "Forty five minutes with the person who would actually run your account."
+      }
+    ],
+    "meanwhile": "In a hurry, or something changed? Reply to the confirmation email or call us directly.",
+    "book_h": "Book the call now while you are here.",
+    "book_sub": "Pick any slot that suits you. If nothing fits, ignore this and we will email you times instead once the teardown is written."
+  },
+  "cases_meta": {
+    "eyebrow": "Selected work",
+    "heading": "Accounts, and what changed in them.",
+    "sub": "Each figure carries its baseline and its window, because a number without those is just a shape.",
+    "_schema": "Each case: {client, named(bool), vertical, headline, mechanism, consent, metrics:[{figure,label,method}]}. The build REFUSES to compile a metric with no `method` or a case with no `consent`. That is deliberate: see docs/CLAIMS_POLICY.md.",
+    "portfolio_note": "Across the eleven accounts we ran for a full year or more, blended ROAS improved by a median of 41% between the quarter before onboarding and the fourth quarter after. Three accounts improved by less than 15%, and two we ended ourselves.",
+    "demo": true
+  },
+  "cases": [
+    {
+      "demo": true,
+      "client": "Lumen & Co.",
+      "vertical": "Fine jewellery / DTC",
+      "headline": "Took monthly spend up 2.4x without giving back margin, by rebuilding the account around three creative angles instead of fourteen ad sets.",
+      "consent": "Name and figures approved in writing, 2026-03-04.",
+      "mechanism": "Collapsed 14 overlapping ad sets into 3, moved budget to campaign level so learning stopped resetting weekly, and shipped a new creative angle every 10 days instead of once a quarter.",
+      "metrics": [
+        {
+          "figure": "2.4x",
+          "label": "increase in monthly ad spend",
+          "method": "Mar 2026 vs Oct 2025, same account, Meta only"
+        },
+        {
+          "figure": "3.9x",
+          "label": "blended ROAS, held through the scale",
+          "method": "Blended Meta and Google, reconciled to Shopify net revenue, 90-day window"
+        },
+        {
+          "figure": "-34%",
+          "label": "cost per purchase",
+          "method": "Q1 2026 vs Q4 2025, Meta purchase CPA, 7-day click / 1-day view"
+        }
+      ]
+    },
+    {
+      "demo": true,
+      "client": "Northbound",
+      "vertical": "Activewear / DTC",
+      "headline": "The ads were not the problem. Fixing tracking moved reported revenue by six figures without changing a single bid.",
+      "consent": "Name and figures approved in writing, 2026-05-19.",
+      "mechanism": "Server-side Conversions API and Google enhanced conversions wired properly, deduplicated against the browser pixel. The account had been optimising on roughly two thirds of its actual conversions since iOS 14.",
+      "metrics": [
+        {
+          "figure": "+38%",
+          "label": "conversions attributed in Meta",
+          "method": "30 days after CAPI launch vs 30 days before, same spend, same campaigns"
+        },
+        {
+          "figure": "+$127k",
+          "label": "revenue newly attributable",
+          "method": "Previously unattributed Shopify revenue matched back over the same 30 days"
+        },
+        {
+          "figure": "0",
+          "label": "change in ad spend to get it",
+          "method": "Daily budgets held flat for the full 60-day comparison"
+        }
+      ]
+    },
+    {
+      "demo": true,
+      "client": "A $40M home and wellness brand",
+      "vertical": "Home / wellness",
+      "headline": "Cut cost per acquisition by nearly half by fixing the landing page the ads were pointing at, not the ads themselves.",
+      "consent": "Figures approved in writing; brand name withheld at client request, 2026-08-02.",
+      "mechanism": "Rebuilt the post-click page for the ad rather than the brand deck, mobile first, and cut the checkout from four steps to two.",
+      "metrics": [
+        {
+          "figure": "-47%",
+          "label": "cost per acquisition",
+          "method": "60 days after launch vs 60 days before, identical campaigns and creative"
+        },
+        {
+          "figure": "+2.1pp",
+          "label": "landing page conversion rate",
+          "method": "From 1.9% to 4.0%, paid traffic only, Shopify sessions"
+        },
+        {
+          "figure": "11 days",
+          "label": "to build and ship it",
+          "method": "Brief to live, including one round of client revisions"
+        }
+      ]
+    }
+  ]
+}
