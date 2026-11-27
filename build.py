@@ -237,6 +237,21 @@ def validate(data):
     return warnings
 
 
+# matches href="/x  src="/x  (but not protocol-relative //)
+_ABS_ATTR = re.compile(r'(\b(?:href|src|action|formaction|poster|data-src)=")/(?!/)')
+_ABS_CSS = re.compile(r'url\((["\']?)/(?!/)')
+
+
+def apply_base_path(text, base, is_css=False):
+    """Prefix every root-absolute URL with the base path."""
+    if not base:
+        return text
+    base = "/" + base.strip("/")
+    if is_css:
+        return _ABS_CSS.sub(lambda m: f"url({m.group(1)}{base}/", text)
+    return _ABS_ATTR.sub(lambda m: f"{m.group(1)}{base}/", text)
+
+
 def load_content():
     with open(CONTENT, encoding="utf-8") as fh:
         return json.load(fh)
@@ -291,6 +306,12 @@ def _build():
         p = ROOT / extra
         if p.exists(): shutil.copy2(p, stage / extra)
 
+    base = data["site"].get("base_path", "")
+    if base:
+        for cssf in (stage / "css").glob("*.css"):
+            cssf.write_text(apply_base_path(cssf.read_text(), base, is_css=True),
+                            encoding="utf-8")
+
     globals()["_STAGE"] = stage
     env.globals["assethash"] = assethash
 
@@ -309,6 +330,7 @@ def _build():
         tpl = env.get_template(str(rel).replace(os.sep, "/"))
         html = tpl.render(c=data, page=meta, page_key=key,
                           site=data.get("site", {}), nav=data.get("nav", {}))
+        html = apply_base_path(html, data["site"].get("base_path", ""))
         out = stage / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")

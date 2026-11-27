@@ -408,7 +408,8 @@
       if (window.PM_DEMO_FORMS) {
         e.preventDefault();
         try { sessionStorage.setItem('pm_demo_submitted', '1'); } catch (_) {}
-        setTimeout(function () { window.location.href = '/thank-you.html'; }, 450);
+        var b = window.PM_BASE || '';
+        setTimeout(function () { window.location.href = b + '/thank-you.html'; }, 450);
       }
 
       var formName = form.getAttribute('name') || 'lead';
@@ -461,13 +462,16 @@
    13. CURRENT PAGE IN NAV
    --------------------------------------------------------- */
 (function () {
+  var base = window.PM_BASE || '';
   var here = location.pathname.replace(/index\.html$/, '') || '/';
+  if (base && here.indexOf(base) === 0) here = here.slice(base.length) || '/';
   Array.prototype.forEach.call(
     document.querySelectorAll('.hdr__link, .mnav__link'),
     function (a) {
       var href = a.getAttribute('href') || '';
       if (href.indexOf('#') === 0) return;
       var path = href.split('#')[0].replace(/index\.html$/, '') || '/';
+      if (base && path.indexOf(base) === 0) path = path.slice(base.length) || '/';
       if (path === here && path !== '/') a.setAttribute('aria-current', 'page');
     }
   );

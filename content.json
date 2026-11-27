@@ -3,7 +3,7 @@
   "site": {
     "name": "Peak Media",
     "legal_name": "Peak Media",
-    "url": "https://peakmediausa.com",
+    "url": "https://ahmedayub314-commits.github.io/peak-media-site",
     "theme": "dark",
     "year": 2026,
     "phone_display": "(612) 000-0000",
@@ -31,7 +31,9 @@
     "calendar_url": "",
     "_calendar_note": "Paste the Calendly / SavvyCal / HubSpot Meetings embed URL. Use a POOLED round-robin link covering you and anyone else who takes these calls: pooled availability books far better than one person's calendar. Leave blank and the confirmation page shows the written next-steps instead.",
     "demo_mode": true,
-    "_demo_note": "DEMO CONTENT IS LIVE. Every item flagged \"demo\": true is invented for the walkthrough and must be replaced with Khalid's real, consented material before launch. `python build.py --production` refuses to compile while this is true."
+    "_demo_note": "DEMO CONTENT IS LIVE. Every item flagged \"demo\": true is invented for the walkthrough and must be replaced with Khalid's real, consented material before launch. `python build.py --production` refuses to compile while this is true.",
+    "base_path": "/peak-media-site",
+    "_base_path_note": "Leave empty when the site is served from a domain root. Set to e.g. \"/peak-media-site\" (no trailing slash) when serving from a subpath, such as a GitHub Pages project site. The build rewrites every absolute href/src and every url() in the CSS."
   },
   "nav": {
     "cta_label": "Apply to work with us",
