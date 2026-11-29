@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak Media mobile: before and after</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<style>
+:root{
+  --bg:#08090C; --bg-2:#0C0E13; --surface:#11141A; --surface-2:#161A22; --surface-3:#1D222C;
+  --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.13); --line-3:rgba(255,255,255,.22);
+  --ink:#F2F5F9; --ink-2:#AEB7C4; --ink-3:#7A8494; --ink-4:#4C5563;
+  --brand:#3B6BFF; --brand-2:#6E95FF; --brand-dim:rgba(59,107,255,.14);
+  --up:#2FD98A; --warn:#FFB13D;
+  --display:"Instrument Sans",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#05060a;color:var(--ink);font-family:var(--sans);padding:28px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+h1.pg{font-family:var(--display);font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin-bottom:6px}
+p.pg{color:var(--ink-3);font-size:.9rem;margin-bottom:28px;max-width:72ch;line-height:1.6}
+.cols{display:flex;gap:40px;flex-wrap:wrap}
+.col{flex:0 0 375px}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.5em;margin-bottom:10px}
+.tag--a{color:#FF8B8B}.tag--b{color:var(--up)}
+.phone{width:375px;height:812px;overflow:hidden;position:relative;
+  background:var(--bg);border:1px solid var(--line-2);border-radius:20px}
+.note{font-size:.78rem;color:var(--ink-3);line-height:1.55;margin-top:12px;max-width:375px}
+.note b{color:var(--ink-2);font-weight:550}
+.fold{position:absolute;left:0;right:0;top:812px;border-top:1px dashed rgba(255,139,139,.5);z-index:5}
+
+/* ---------- shared bits ---------- */
+.hdr{height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.55rem}
+.logo svg{width:24px;height:24px}
+.logo span{font-family:var(--display);font-weight:650;font-size:1.02rem;letter-spacing:-.028em}
+.logo i{color:var(--ink-3);font-style:normal;font-weight:550}
+.burger{width:44px;height:44px;border:1px solid var(--line-2);border-radius:8px;
+  display:grid;place-items:center;gap:5px}
+.burger b{display:block;width:16px;height:1.5px;background:var(--ink);border-radius:2px}
+.body{padding:20px}
+
+/* ---------- A: current ---------- */
+.a-eyebrow{font-family:var(--mono);font-size:.695rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--brand-2);line-height:1.6;margin-bottom:20px;display:block}
+.a-eyebrow .rule{display:inline-block;width:16px;height:1px;background:var(--brand);
+  vertical-align:middle;margin-right:.6em}
+.a-h1{font-family:var(--display);font-size:39px;font-weight:600;line-height:1;letter-spacing:-.035em}
+.a-h1 .g{background:linear-gradient(96deg,#38BDF8,#3B6BFF 42%,#A78BFA);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.a-sub{color:var(--ink-2);font-size:16.5px;line-height:1.58;margin-top:20px}
+.a-form{margin-top:28px;background:var(--surface-2);border:1px solid var(--line-2);
+  border-radius:18px;padding:11px}
+.a-input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:14px;color:var(--ink-4);padding:11px 8px;margin-bottom:9px}
+.a-btn{width:100%;background:var(--brand);color:#fff;border:0;border-radius:100px;
+  padding:15px;font-size:16px;font-weight:550;font-family:var(--sans)}
+.a-hint{font-size:12.8px;color:var(--ink-3);line-height:1.5;margin-top:12px}
+
+/* ---------- B: proposed ---------- */
+.b-eyebrow{font-size:13.5px;color:var(--ink-3);margin-bottom:14px;display:block;line-height:1.4}
+.b-eyebrow b{color:var(--ink-2);font-weight:550}
+.b-h1{font-family:var(--display);font-size:38px;font-weight:650;line-height:.98;letter-spacing:-.04em}
+.b-h1 .g{color:var(--brand-2)}
+.b-sub{color:var(--ink-2);font-size:16.5px;line-height:1.5;margin-top:16px}
+.b-form{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.b-input{width:100%;height:54px;background:var(--surface-2);border:1px solid var(--line-2);
+  border-radius:12px;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding:0 16px}
+.b-btn{width:100%;height:54px;background:var(--brand);color:#fff;border:0;border-radius:12px;
+  font-size:16.5px;font-weight:600;font-family:var(--sans);display:flex;align-items:center;
+  justify-content:center;gap:.5em}
+.b-hint{font-size:13.5px;color:var(--ink-3);line-height:1.5;margin-top:12px}
+.b-trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.b-chip{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-2);
+  border-radius:8px;padding:7px 11px;background:rgba(255,255,255,.02)}
+
+/* ---------- stat bands ---------- */
+.a-stat{border-top:1px solid var(--line);padding:26px 0}
+.a-statv{font-family:var(--display);font-size:30px;font-weight:650;letter-spacing:-.04em}
+.a-statl{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:10px;display:block}
+.a-stats{font-size:13.5px;color:var(--ink-3);margin-top:7px;display:block}
+
+.b-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);
+  border-left:1px solid var(--line)}
+.b-cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 14px}
+.b-statv{font-family:var(--display);font-size:30px;font-weight:650;letter-spacing:-.045em;
+  line-height:1;display:block}
+.b-statl{font-size:12.5px;color:var(--ink-2);margin-top:7px;display:block;line-height:1.35}
+.b-stats{font-size:11.5px;color:var(--ink-3);margin-top:3px;display:block}
+</style></head>
+<body><div class="wrap">
+
+<h1 class="pg">Peak Media, mobile hero and proof bar</h1>
+<p class="pg">Both frames are 375 &times; 812, the iPhone viewport the paid traffic arrives on.
+The dashed line is the fold. Frame A is what is live. Frame B is the proposal.</p>
+
+<div class="cols">
+
+  <!-- ============ A ============ -->
+  <div class="col">
+    <span class="tag tag--a">A &middot; live today</span>
+    <div class="phone">
+      <div class="hdr">
+        <span class="logo">
+          <svg viewBox="0 0 32 32"><path d="M14.6 27 22.4 10.2 30.2 27Z" fill="#265CBE"/>
+          <path d="M1.8 27 11.5 6.2 21.2 27Z" fill="#3B6BFF"/>
+          <path d="M11.5 6.2 15.5 14.8 13.3 13.3 11.4 14.6 9.5 13.2 7.5 14.9Z" fill="#EAF2FF"/></svg>
+          <span>Peak<i>Media</i></span>
+        </span>
+        <span class="burger"><b></b><b></b></span>
+      </div>
+      <div class="body">
+        <span class="a-eyebrow"><i class="rule"></i>For ecommerce brands spending $10k+ a month on ads</span>
+        <h2 class="a-h1">Meta and Google will both take credit <span class="g">for the same sale.</span></h2>
+        <p class="a-sub">That is why your reported ROAS looks healthy and your bank balance does
+          not move. Peak Media runs both accounts against one blended number, and hands you the
+          same dashboard we make decisions from.</p>
+        <div class="a-form">
+          <div class="a-input">yourstore.com</div>
+          <div class="a-btn" style="text-align:center">Get a free teardown &nbsp;&rarr;</div>
+        </div>
+        <p class="a-hint">We pull your public ad activity and landing pages before we ever speak.
+          One field now, three quick questions on the next page.</p>
+      </div>
+    </div>
+    <p class="note"><b>Hero runs 1,388px, 1.7 screens.</b> The eyebrow is a sentence in tracked
+      caps and wraps to two lines before the headline starts. The form lands at 531px. The three
+      trust lines and the whole proof bar sit below the fold. Every element here starts at
+      opacity 0 and only paints after a scroll event fires.</p>
+  </div>
+
+  <!-- ============ B ============ -->
+  <div class="col">
+    <span class="tag tag--b">B &middot; proposed</span>
+    <div class="phone">
+      <div class="hdr">
+        <span class="logo">
+          <svg viewBox="0 0 32 32"><path d="M14.6 27 22.4 10.2 30.2 27Z" fill="#265CBE"/>
+          <path d="M1.8 27 11.5 6.2 21.2 27Z" fill="#3B6BFF"/>
+          <path d="M11.5 6.2 15.5 14.8 13.3 13.3 11.4 14.6 9.5 13.2 7.5 14.9Z" fill="#EAF2FF"/></svg>
+          <span>Peak<i>Media</i></span>
+        </span>
+        <span class="burger"><b></b><b></b></span>
+      </div>
+      <div class="body">
+        <span class="b-eyebrow">For ecommerce brands spending <b>$10k+ a month</b> on ads</span>
+        <h2 class="b-h1">Meta and Google both take credit for <span class="g">the same sale.</span></h2>
+        <p class="b-sub">So your ROAS looks healthy and your bank balance does not move. We run
+          both accounts against one blended number.</p>
+        <div class="b-form">
+          <div class="b-input">yourstore.com</div>
+          <div class="b-btn">Get a free teardown</div>
+        </div>
+        <p class="b-hint">We look at your account before we speak. One field now, three questions next.</p>
+        <div class="b-trust">
+          <span class="b-chip">Month to month</span>
+          <span class="b-chip">You own the accounts</span>
+        </div>
+
+        <div class="b-grid" style="margin-top:22px">
+          <div class="b-cell"><span class="b-statv">$4.5M</span>
+            <span class="b-statl">Ad spend managed</span>
+            <span class="b-stats">Meta and Google</span></div>
+          <div class="b-cell"><span class="b-statv">$100K</span>
+            <span class="b-statl">Peak daily spend</span>
+            <span class="b-stats">One account</span></div>
+          <div class="b-cell"><span class="b-statv">10+</span>
+            <span class="b-statl">Years operating</span>
+            <span class="b-stats">Minneapolis</span></div>
+          <div class="b-cell"><span class="b-statv">15</span>
+            <span class="b-statl">People on the team</span>
+            <span class="b-stats">Buyers and creative</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note"><b>Hero runs about 840px.</b> Eyebrow is one sentence-case line. Headline is
+      one word shorter so it holds three lines. Subhead drops to two sentences. The button is a
+      54px rectangle, not a pill inside a card. <b>The form lands at roughly 395px and all four
+      proof numbers are above the fold</b>, where the live page has nothing but the third trust
+      line. Nothing is hidden on load.</p>
+  </div>
+
+</div>
+</div></body></html>

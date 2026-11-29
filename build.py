@@ -94,6 +94,28 @@ def bars(values, w=100, h=28, gap=0.22):
 
 _STAGE = None
 
+def statfmt(entry):
+    """Render a stat band value at BUILD time.
+
+    This used to ship `0` in the DOM and animate up from a deferred script,
+    so a slow load showed "0 ad spend managed". The number is the claim; it
+    renders server-side or not at all.
+    """
+    v, kind = entry.get("value"), entry.get("fmt", "num")
+    dp = entry.get("dp")
+    if kind == "money":
+        out = money(v)
+        if dp is not None and "." in out and int(dp) == 0:
+            out = out.split(".")[0] + out[-1] if out[-1].isalpha() else out
+    elif kind == "x":
+        out = f"{float(v):.1f}x"
+    elif kind == "pct":
+        out = f"{float(v):.{int(dp or 0)}f}%"
+    else:
+        out = comma(v)
+    return out + (entry.get("suffix") or "")
+
+
 def assethash(relpath):
     """Cache-busting query for a built asset."""
     f = (_STAGE or DIST) / relpath.lstrip("/")
@@ -287,7 +309,7 @@ def _build():
         trim_blocks=True, lstrip_blocks=True,
         autoescape=False,          # we author trusted HTML in content.json
     )
-    env.filters.update(money=money, comma=comma, sq=smartquote,
+    env.filters.update(money=money, comma=comma, sq=smartquote, statfmt=statfmt,
                        sparkpath=sparkpath, areapath=areapath, bars=bars)
     env.globals.update(sparkpath=sparkpath, areapath=areapath, bars=bars)
 

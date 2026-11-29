@@ -4,7 +4,7 @@
 <section class="phead">
   <div class="phead__glow" aria-hidden="true"></div>
   <div class="wrap wrap--wide phead__inner">
-    <p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>
+    {% if c.services.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>{% endif %}
     <h1>{{ c.services.heading }}</h1>
     <p class="lead">{{ c.services.sub }}</p>
   </div>
@@ -13,7 +13,7 @@
 <section class="section">
   <div class="wrap wrap--wide">
     {% for s in c.services["items"] %}
-    <article class="svcrow" id="{{ s.icon }}" data-reveal>
+    <article class="svcrow" id="{{ s.icon }}">
       <div class="svcrow__left">
         <span class="svc__ico">{% include "icons/" + s.icon + ".html" %}</span>
         <h2 class="t-h2">{{ s.name }}</h2>
@@ -33,14 +33,14 @@
 
 <section class="section section--invert">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>
+    <div class="shead">
+      {% if c.notfor.eyebrow %}<p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.notfor.heading }}</h2>
       <p class="lead">{{ c.notfor.sub }}</p>
     </div>
     <div class="grid grid--2" data-dim>
       {% for n in c.notfor["items"] %}
-      <div class="notfor__item" data-reveal data-d="{{ loop.index }}">
+      <div class="notfor__item">
         <span class="notfor__x">{{ ch.cross(13) }}</span>
         <div><h3 class="t-h3">{{ n.h }}</h3><p>{{ n.p }}</p></div>
       </div>

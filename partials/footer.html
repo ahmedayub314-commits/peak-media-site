@@ -32,7 +32,7 @@
 
       {% for col in c.footer.columns %}
       <div class="ftr__col">
-        <h3 class="ftr__col-h">{{ col.heading }}</h3>
+        <h3 class="ftr__col-heading-label">{{ col.heading }}</h3>
         <ul>
           {% for l in col.links %}
           <li><a href="{{ l.href }}">{{ l.label }}</a></li>
@@ -42,7 +42,7 @@
       {% endfor %}
 
       <div class="ftr__col">
-        <h3 class="ftr__col-h">Contact</h3>
+        <h3 class="ftr__col-heading-label">Contact</h3>
         <ul>
           <li><a href="tel:{{ site.phone_href }}">{{ site.phone_display }}</a></li>
           <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>

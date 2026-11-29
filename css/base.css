@@ -1,5 +1,5 @@
 /* ============================================================
-   PEAK MEDIA — BASE LAYER
+   PEAK MEDIA, BASE LAYER
    Reset, document defaults, typography, layout primitives,
    shared components (buttons, eyebrows, cards, rules).
    ============================================================ */
@@ -42,13 +42,13 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:var(--lh-head
 .fine{font-size:var(--t-xs);color:var(--ink-3);line-height:1.5}
 strong,b{font-weight:600;color:var(--ink)}
 
-/* mono eyebrow — the signature label of the system */
+/* mono eyebrow, the signature label of the system */
 .eyebrow{
   font-family:var(--mono);
   font-size:var(--t-label);
   font-weight:500;
   letter-spacing:var(--tr-label);
-  text-transform:uppercase;
+  text-transform:uppercase; /* label: 2-3 words, hero + 2 sections only */
   color:var(--ink-3);
   display:inline-flex;align-items:center;gap:.6em;
 }
@@ -59,7 +59,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .eyebrow--brand::before{background:var(--brand)}
 .eyebrow--plain::before{display:none}
 
-/* gradient text — used once, on the hero's key phrase */
+/* gradient text, used once, on the hero's key phrase */
 .grad{
   background:linear-gradient(96deg,var(--alpine-b) 0%,var(--alpine-a) 42%,var(--alpine-c) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -79,7 +79,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .center{text-align:center;margin-inline:auto}
 
 /* section heading block */
-.shead{max-width:720px;margin-bottom:var(--s8)}
+.shead{max-width:760px;margin-bottom:var(--s8)}
 .shead--center{margin-inline:auto;text-align:center}
 .shead .eyebrow{margin-bottom:var(--s4)}
 .shead p{margin-top:var(--s4)}
@@ -139,10 +139,10 @@ strong,b{font-weight:600;color:var(--ink)}
 .grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:980px){
+@media(max-width:1040px){
   .grid--3,.grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:640px){
+@media(max-width:760px){
   .grid--2,.grid--3,.grid--4{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -150,7 +150,7 @@ strong,b{font-weight:600;color:var(--ink)}
 .rule{height:1px;background:var(--line);position:relative}
 .rule::after{content:"";position:absolute;left:0;top:0;width:56px;height:1px;background:var(--brand)}
 
-/* ---------- BADGES / PILLS -------------------------------- */
+/* ---------- BADGES ---------------------------------------- */
 .pill{
   display:inline-flex;align-items:center;gap:.5em;
   font-family:var(--mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;
@@ -159,15 +159,13 @@ strong,b{font-weight:600;color:var(--ink)}
 }
 .pill--up{color:var(--up);border-color:rgba(47,217,138,.3);background:var(--up-dim)}
 .pill--brand{color:var(--brand-2);border-color:rgba(59,107,255,.32);background:var(--brand-dim)}
-.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 
-/* live pulse */
-.dot--live{position:relative;background:var(--up)}
-.dot--live::after{
-  content:"";position:absolute;inset:-4px;border-radius:50%;
-  border:1px solid var(--up);opacity:.75;animation:pulse 2.4s var(--e-out) infinite;
-}
-@keyframes pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+/* A status mark is a glyph AND a word. The hue only reinforces it. */
+.statusmark{display:inline-flex;align-items:center;gap:.45em;flex:none}
+.statusmark svg{flex:none}
+.statusmark--up{color:var(--up)}
+.statusmark--warn{color:var(--warn)}
+.statusmark--off{color:var(--ink-3)}
 
 /* ---------- UTILITY --------------------------------------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
@@ -188,16 +186,8 @@ strong,b{font-weight:600;color:var(--ink)}
                             transform var(--d) var(--e-out),background var(--d) var(--e-out)}
 }
 
-/* ---------- SCROLL REVEAL --------------------------------- */
-/* NOTE: deliberately NOT gated behind prefers-reduced-motion —
-   Ahmed's machine has Reduce Motion on and the site must still animate.
-   Transforms are small and non-vestibular. */
-[data-reveal]{opacity:0;transform:translateY(18px);
-  transition:opacity .68s var(--e-out),transform .68s var(--e-out)}
-[data-reveal].is-in{opacity:1;transform:none}
-[data-reveal][data-d="1"]{transition-delay:.07s}
-[data-reveal][data-d="2"]{transition-delay:.14s}
-[data-reveal][data-d="3"]{transition-delay:.21s}
-[data-reveal][data-d="4"]{transition-delay:.28s}
-[data-reveal][data-d="5"]{transition-delay:.35s}
-.no-js [data-reveal]{opacity:1;transform:none}
+/* ---------- (scroll reveal removed) -----------------------
+   Content is visible on first paint. See the reveal rule in ANTI_SLOP:
+   hiding content until a scroll event means a paid visitor can land on a
+   blank screen, and Reduce Motion makes the gated version permanent.
+   ----------------------------------------------------------- */

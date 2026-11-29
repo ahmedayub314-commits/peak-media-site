@@ -5,7 +5,7 @@
 <section class="phead">
   <div class="phead__glow" aria-hidden="true"></div>
   <div class="wrap wrap--wide phead__inner">
-    <p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>
+    {% if c.proof.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>{% endif %}
     <h1>{{ c.proof.heading }}</h1>
     <p class="lead">{{ c.proof.sub }}</p>
   </div>
@@ -15,8 +15,8 @@
   <div class="wrap wrap--wide">
     {{ dash.full(c.proof.dashboard) }}
 
-    <h2 class="t-h3 mech__h" data-reveal>{{ c.proof.points_heading }}</h2>
-    <div class="grid grid--4 mech mech--tight" data-reveal data-dim>
+    <h2 class="t-h3 mech__h">{{ c.proof.points_heading }}</h2>
+    <div class="grid grid--4 mech mech--tight" data-dim>
       {% for p in c.proof.points %}
       <div class="mech__item"><h3>{{ p.h }}</h3><p>{{ p.p }}</p></div>
       {% endfor %}
@@ -26,8 +26,8 @@
 
 <section class="section section--alt section--line" id="cases">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.cases_meta.eyebrow }}</p>
+    <div class="shead">
+      {% if c.cases_meta.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.cases_meta.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.cases_meta.heading }}</h2>
       <p class="lead">{{ c.cases_meta.sub }}</p>
       {% if c.cases_meta.portfolio_note %}
@@ -37,16 +37,16 @@
     <div class="grid grid--3" data-dim>
       {% for cs in c["cases"] %}
         {% if cs.get("placeholder") %}
-        <div class="case case--empty" data-reveal data-d="{{ loop.index }}">
-          <p class="quote__pending">Case study pending</p>
+        <div class="case case--empty">
+          <p class="quote__pending-label">Case study pending</p>
           <p class="fine">{{ cs.hint }}</p>
         </div>
         {% else %}
-        <article class="case" data-reveal data-d="{{ loop.index }}">
+        <article class="case">
           <div class="case__top">
             <div class="case__client">
               <span class="case__name">{{ cs.client }}</span>
-              <span class="case__vertical">{{ cs.vertical }}</span>
+              <span class="case__vertical-label">{{ cs.vertical }}</span>
             </div>
             <p class="case__headline">{{ cs.headline }}</p>
           </div>
@@ -70,8 +70,8 @@
 
 <section class="section section--line" id="receipts">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.screenshots.eyebrow }}</p>
+    <div class="shead">
+      {% if c.screenshots.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.screenshots.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.screenshots.heading }}</h2>
       <p class="lead">{{ c.screenshots.sub }}</p>
     </div>
@@ -86,19 +86,19 @@
 
 <section class="section">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>
+    <div class="shead">
+      {% if c.testimonials.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.testimonials.heading }}</h2>
     </div>
     <div class="grid grid--3" data-dim>
       {% for t in c.testimonials["items"] %}
         {% if t.get("placeholder") %}
-        <div class="card quote quote--empty" data-reveal data-d="{{ loop.index }}">
-          <p class="quote__pending">Awaiting client approval</p>
+        <div class="card quote quote--empty">
+          <p class="quote__pending-label">Awaiting client approval</p>
           <p class="fine">{{ t.hint }}</p>
         </div>
         {% else %}
-        <figure class="card quote" data-reveal data-d="{{ loop.index }}">
+        <figure class="card quote">
           <blockquote class="quote__text">{{ t.quote }}</blockquote>
           <figcaption class="quote__who">
             {% if t.get("photo") %}<img class="quote__avatar" src="{{ t.photo }}" alt="">

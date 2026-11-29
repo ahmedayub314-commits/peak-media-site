@@ -10,17 +10,17 @@
   <div class="wrap wrap--wide hero__inner">
 
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--brand" data-reveal>{{ c.hero.eyebrow }}</p>
+      {% if c.hero.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.hero.eyebrow }}</p>{% endif %}
 
-      <h1 class="t-hero hero__h1" data-reveal data-d="1">
+      <h1 class="t-hero hero__h1">
         {{ c.hero.headline_a }}<br>
         <span class="grad">{{ c.hero.headline_b }}</span>
       </h1>
 
-      <p class="lead hero__sub" data-reveal data-d="2">{{ c.hero.sub }}</p>
+      <p class="lead hero__sub">{{ c.hero.sub }}</p>
 
       {# one-field foot in the door: the URL carries through to the application #}
-      <form class="urlform" action="/apply.html" method="get" data-reveal data-d="3">
+      <form class="urlform" action="/apply.html" method="get">
         <label class="sr-only" for="hero-url">{{ c.hero.field_label }}</label>
         <div class="urlform__row">
           <span class="urlform__prefix" aria-hidden="true">https://</span>
@@ -34,7 +34,10 @@
         <p class="fine urlform__hint">{{ c.hero.field_hint }}</p>
       </form>
 
-      <ul class="hero__trust" data-reveal data-d="4">
+      <ul class="hero__chips">
+        {% for t in c.hero.trust_short %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+      <ul class="hero__trust">
         {% for t in c.hero.trust %}
         <li><span class="hero__tick">{{ ch.check(12) }}</span>{{ t }}</li>
         {% endfor %}
@@ -51,14 +54,10 @@
 {# ============ 2. PROOF BAR ============ #}
 <section class="section--tight" aria-label="Peak Media at a glance">
   <div class="wrap wrap--wide">
-    <div class="statband" data-reveal>
+    <div class="statband">
       {% for s in c.statband %}
       <div class="statband__cell">
-        <span class="metric__value">
-          <span data-count="{{ s.value }}" data-fmt="{{ s.fmt }}"
-                {% if s.get("dp") is not none %}data-dp="{{ s.dp }}"{% endif %}
-                {% if s.get("suffix") %}data-suffix="{{ s.suffix }}"{% endif %}>0</span>
-        </span>
+        <span class="metric__value">{{ s|statfmt }}</span>
         <span class="metric__label">{{ s.label }}</span>
         <span class="metric__sub">{{ s.sub }}</span>
       </div>
@@ -74,7 +73,7 @@
 {# ============ 3. BADGES / BORROWED AUTHORITY ============ #}
 <section class="section--tight" aria-label="Partnerships">
   <div class="wrap wrap--wide">
-    <div class="authority" data-reveal>
+    <div class="authority">
       <p class="eyebrow">Verified partner status</p>
       <div class="authority__marks">
         {% for b in c.badges %}
@@ -100,8 +99,8 @@
 {# ============ 4. THE ATTRIBUTION GAP ============ #}
 <section class="section section--alt section--line" id="gap">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.gap.eyebrow }}</p>
+    <div class="shead">
+      {% if c.gap.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.gap.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.gap.heading }}</h2>
       <p class="lead">{{ c.gap.sub }}</p>
     </div>
@@ -111,7 +110,7 @@
     {% set overlap = claimed - actual %}
     {% set actual_pct = (actual / claimed * 100)|round(2) %}
 
-    <div class="gap" data-reveal data-d="1">
+    <div class="gap">
       <div class="gap__bars">
 
         <div class="gap__block">
@@ -157,18 +156,31 @@
   </div>
 </section>
 
+
+<section class="ctaband" aria-label="Next step">
+  <div class="wrap wrap--wide ctaband__inner">
+    <p class="ctaband__line">{{ c.inline_cta.after_gap.line }}</p>
+    <div>
+      <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="inline-after_gap">
+        {{ c.inline_cta.after_gap.button }}
+      </a>
+      <p class="fine ctaband__fine">{{ c.inline_cta.after_gap.fine }}</p>
+    </div>
+  </div>
+</section>
+
 {# ============ 5. THE MECHANISM + FULL DASHBOARD ============ #}
 <section class="section" id="reporting">
   <div class="wrap wrap--wide">
-    <div class="shead shead--center" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>
+    <div class="shead shead--center">
+      {% if c.proof.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.proof.heading }}</h2>
       <p class="lead">{{ c.proof.sub }}</p>
     </div>
 
     {{ dash.full(c.proof.dashboard) }}
 
-    <div class="grid grid--4 mech" data-reveal data-d="1" data-dim>
+    <div class="grid grid--4 mech" data-dim>
       {% for p in c.proof.points %}
       <div class="mech__item">
         <h3>{{ p.h }}</h3>
@@ -179,18 +191,31 @@
   </div>
 </section>
 
+
+<section class="ctaband" aria-label="Next step">
+  <div class="wrap wrap--wide ctaband__inner">
+    <p class="ctaband__line">{{ c.inline_cta.after_reporting.line }}</p>
+    <div>
+      <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="inline-after_reporting">
+        {{ c.inline_cta.after_reporting.button }}
+      </a>
+      <p class="fine ctaband__fine">{{ c.inline_cta.after_reporting.fine }}</p>
+    </div>
+  </div>
+</section>
+
 {# ============ 6. SERVICES ============ #}
 <section class="section section--alt section--line" id="services">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>
+    <div class="shead">
+      {% if c.services.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.services.heading }}</h2>
       <p class="lead">{{ c.services.sub }}</p>
     </div>
 
     <div class="grid grid--2" data-dim>
       {% for s in c.services["items"] %}
-      <article class="card card--hover svc" data-reveal data-d="{{ loop.index }}" id="{{ s.icon }}">
+      <article class="card card--hover svc" id="{{ s.icon }}">
         <span class="svc__ico">{% include "icons/" + s.icon + ".html" %}</span>
         <h3>{{ s.name }}</h3>
         <p>{{ s.copy }}</p>
@@ -205,12 +230,25 @@
   </div>
 </section>
 
+
+<section class="ctaband" aria-label="Next step">
+  <div class="wrap wrap--wide ctaband__inner">
+    <p class="ctaband__line">{{ c.inline_cta.after_services.line }}</p>
+    <div>
+      <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="inline-after_services">
+        {{ c.inline_cta.after_services.button }}
+      </a>
+      <p class="fine ctaband__fine">{{ c.inline_cta.after_services.fine }}</p>
+    </div>
+  </div>
+</section>
+
 {# ============ 7. THE OFFER ============ #}
 <section class="section" id="teardown">
   <div class="wrap wrap--wide">
     <div class="offer">
-      <div class="offer__copy" data-reveal>
-        <p class="eyebrow eyebrow--brand">{{ c.offer.eyebrow }}</p>
+      <div class="offer__copy">
+        {% if c.offer.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.offer.eyebrow }}</p>{% endif %}
         <h2 class="t-h2">{{ c.offer.heading }}</h2>
         <p class="lead">{{ c.offer.sub }}</p>
         <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="offer">
@@ -219,7 +257,7 @@
         <p class="fine offer__gate">{{ c.offer.gate }}</p>
       </div>
 
-      <div class="offer__doc" data-reveal data-d="2">
+      <div class="offer__doc">
         <div class="win">
           <div class="win__bar">
             <span class="win__dots"><i></i><i></i><i></i></span>
@@ -244,14 +282,14 @@
 {# ============ 8. PROCESS ============ #}
 <section class="section section--alt section--line" id="process">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.process.eyebrow }}</p>
+    <div class="shead">
+      {% if c.process.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.process.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.process.heading }}</h2>
     </div>
 
     <div class="grid grid--3" data-dim>
       {% for s in c.process.steps %}
-      <div class="step" data-reveal data-d="{{ loop.index }}">
+      <div class="step">
         <span class="step__n">{{ s.n }} &middot; {{ s.time }}</span>
         <h3 class="t-h3">{{ s.h }}</h3>
         <p>{{ s.p }}</p>
@@ -264,19 +302,19 @@
 {# ============ 9. TESTIMONIALS ============ #}
 <section class="section" id="clients">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>
+    <div class="shead">
+      {% if c.testimonials.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.testimonials.heading }}</h2>
     </div>
     <div class="grid grid--3" data-dim>
       {% for t in c.testimonials["items"] %}
         {% if t.get("placeholder") %}
-        <div class="card quote quote--empty" data-reveal data-d="{{ loop.index }}">
-          <p class="quote__pending">Awaiting client approval</p>
+        <div class="card quote quote--empty">
+          <p class="quote__pending-label">Awaiting client approval</p>
           <p class="fine">{{ t.hint }}</p>
         </div>
         {% else %}
-        <figure class="card quote" data-reveal data-d="{{ loop.index }}">
+        <figure class="card quote">
           <blockquote class="quote__text">{{ t.quote }}</blockquote>
           <figcaption class="quote__who">
             {% if t.get("photo") %}<img class="quote__avatar" src="{{ t.photo }}" alt="">
@@ -293,17 +331,30 @@
   </div>
 </section>
 
+
+<section class="ctaband" aria-label="Next step">
+  <div class="wrap wrap--wide ctaband__inner">
+    <p class="ctaband__line">{{ c.inline_cta.after_clients.line }}</p>
+    <div>
+      <a class="btn btn--primary btn--lg" href="/apply.html" data-cta="inline-after_clients">
+        {{ c.inline_cta.after_clients.button }}
+      </a>
+      <p class="fine ctaband__fine">{{ c.inline_cta.after_clients.fine }}</p>
+    </div>
+  </div>
+</section>
+
 {# ============ 10. WHO IT IS NOT FOR ============ #}
 <section class="section section--invert" id="fit">
   <div class="wrap wrap--wide">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>
+    <div class="shead">
+      {% if c.notfor.eyebrow %}<p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.notfor.heading }}</h2>
       <p class="lead">{{ c.notfor.sub }}</p>
     </div>
     <div class="grid grid--2" data-dim>
       {% for n in c.notfor["items"] %}
-      <div class="notfor__item" data-reveal data-d="{{ loop.index }}">
+      <div class="notfor__item">
         <span class="notfor__x">{{ ch.cross(13) }}</span>
         <div>
           <h3 class="t-h3">{{ n.h }}</h3>
@@ -318,11 +369,11 @@
 {# ============ 11. FAQ ============ #}
 <section class="section" id="faq">
   <div class="wrap">
-    <div class="shead" data-reveal>
-      <p class="eyebrow eyebrow--brand">{{ c.faq.eyebrow }}</p>
+    <div class="shead">
+      {% if c.faq.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.faq.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.faq.heading }}</h2>
     </div>
-    <div class="faq" data-faq data-reveal data-d="1">
+    <div class="faq" data-faq>
       {% for f in c.faq["items"] %}
       <div class="faq__item">
         <h3>

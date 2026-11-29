@@ -1,5 +1,5 @@
 /* ============================================================
-   PEAK MEDIA — COMPONENTS
+   PEAK MEDIA, COMPONENTS
    Header, nav, footer, logo, forms, proof blocks, FAQ, process.
    (Dashboard/chart UI lives in dashboard.css)
    ============================================================ */
@@ -26,13 +26,11 @@
   position:sticky;top:0;z-index:100;
   height:var(--header-h);
   display:flex;align-items:center;
-  background:color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter:saturate(180%) blur(16px);
-  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  background:var(--bg);
   border-bottom:1px solid transparent;
   transition:border-color var(--d) var(--e-out),background var(--d) var(--e-out);
 }
-.hdr.is-stuck{border-bottom-color:var(--line);background:color-mix(in srgb, var(--bg) 90%, transparent)}
+.hdr.is-stuck{border-bottom-color:var(--line)}
 .hdr__inner{display:flex;align-items:center;gap:var(--s5);width:100%}
 .hdr__nav{display:flex;align-items:center;gap:.28rem;margin-left:auto}
 .hdr__link{
@@ -74,13 +72,13 @@
 
 /* Below 640px the header CTA stops fitting beside the burger, and the
    sticky bottom bar already carries the same action. Drop it. */
-@media(max-width:640px){
+@media(max-width:760px){
   .hdr__cta{display:none}
   .hdr__inner{gap:var(--s4)}
   .logo__word{font-size:1.04rem}
 }
 /* Between 640 and 1040 keep it, but shorten the label. */
-@media(min-width:641px) and (max-width:1040px){
+@media(min-width:761px) and (max-width:1040px){
   .hdr__cta{font-size:.86rem;padding:.72em 1.15em}
 }
 
@@ -118,7 +116,7 @@ body.nav-open{overflow:hidden}
 .ftr__cta-text .eyebrow{margin-bottom:var(--s4)}
 .ftr__cta-text h2{margin-bottom:var(--s3)}
 .ftr__cta-action{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
-@media(max-width:860px){
+@media(max-width:1040px){
   .ftr__cta{grid-template-columns:1fr;gap:var(--s5);padding:var(--s8) 0}
 }
 
@@ -126,14 +124,14 @@ body.nav-open{overflow:hidden}
   display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:var(--s7) var(--s5);
   padding:var(--s9) 0 var(--s8);
 }
-@media(max-width:900px){ .ftr__grid{grid-template-columns:1fr 1fr} }
+@media(max-width:1040px){ .ftr__grid{grid-template-columns:1fr 1fr} }
 @media(max-width:560px){ .ftr__grid{grid-template-columns:1fr} }
 .ftr__brand{max-width:330px;display:flex;flex-direction:column;gap:var(--s4);align-items:flex-start}
 .ftr__blurb{line-height:1.6}
 .ftr__badges{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.ftr__col-h{
+.ftr__col-heading-label{
   font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);
-  text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:var(--s4);
+  text-transform:uppercase;color:var(--ink-3);font-weight:500;margin-bottom:var(--s4); /* label: Agency, Services, Legal */
 }
 .ftr__col ul{display:flex;flex-direction:column;gap:.72rem}
 .ftr__col a{font-size:.92rem;color:var(--ink-2);transition:color var(--d-fast)}
@@ -144,7 +142,7 @@ body.nav-open{overflow:hidden}
   display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;
   padding:var(--s5) 0 var(--s8);border-top:1px solid var(--line);
 }
-.ftr__legal{max-width:640px;color:var(--ink-4)}
+.ftr__legal{max-width:760px;color:var(--ink-2)}
 
 /* ---------- FORMS ----------------------------------------- */
 .field{display:flex;flex-direction:column;gap:.48rem}
@@ -153,8 +151,8 @@ body.nav-open{overflow:hidden}
   display:flex;align-items:baseline;gap:.4em;
 }
 .field__req{color:var(--brand-2);font-size:.78rem}
-.field__opt{color:var(--ink-4);font-size:.76rem;font-weight:400}
-.field__hint{font-size:.78rem;color:var(--ink-4);line-height:1.45}
+.field__opt{color:var(--ink-3);font-size:.76rem;font-weight:400}
+.field__hint{font-size:.78rem;color:var(--ink-2);line-height:1.45}
 
 .input,.select,.textarea{
   width:100%;
@@ -166,7 +164,7 @@ body.nav-open{overflow:hidden}
   transition:border-color var(--d-fast),background var(--d-fast),box-shadow var(--d-fast);
   -webkit-appearance:none;appearance:none;
 }
-.input::placeholder,.textarea::placeholder{color:var(--ink-4)}
+.input::placeholder,.textarea::placeholder{color:var(--ink-3)}
 .input:hover,.select:hover,.textarea:hover{border-color:var(--line-3)}
 .input:focus,.select:focus,.textarea:focus{
   outline:none;border-color:var(--brand);background:var(--surface-3);
@@ -177,7 +175,7 @@ body.nav-open{overflow:hidden}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%237A8494' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 1em center;padding-right:2.6em;
 }
-.select:invalid,.select option[value=""]{color:var(--ink-4)}
+.select:invalid,.select option[value=""]{color:var(--ink-3)}
 
 .field.is-error .input,.field.is-error .select,.field.is-error .textarea{
   border-color:var(--down);box-shadow:0 0 0 3px var(--down-dim);
@@ -187,7 +185,7 @@ body.nav-open{overflow:hidden}
 }
 .field.is-error .field__error{display:flex}
 
-/* choice chips — the qualification controls */
+/* choice chips, the qualification controls */
 .choices{display:flex;flex-wrap:wrap;gap:.55rem}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;width:0;height:0}
@@ -315,14 +313,13 @@ body.nav-open{overflow:hidden}
 /* ---------- PAIN / BEFORE-AFTER --------------------------- */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:0;
   border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-@media(max-width:720px){.ba{grid-template-columns:1fr}}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
 .ba__col{padding:var(--s7)}
 .ba__col--before{background:var(--surface);border-right:1px solid var(--line)}
 .ba__col--after{background:linear-gradient(180deg,rgba(59,107,255,.07),transparent)}
-@media(max-width:720px){.ba__col--before{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.ba__col--before{border-right:0;border-bottom:1px solid var(--line)}}
 .ba__h{
-  font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);
-  text-transform:uppercase;margin-bottom:var(--s5);display:flex;align-items:center;gap:.6em;
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);margin-bottom:var(--s5);display:flex;align-items:center;gap:.6em;
 }
 .ba__col--before .ba__h{color:var(--ink-3)}
 .ba__col--after .ba__h{color:var(--brand-2)}
@@ -333,7 +330,63 @@ body.nav-open{overflow:hidden}
 .ba__list svg{flex:none;margin-top:.22em}
 
 .hdr__cta-short{display:none}
-@media(min-width:641px) and (max-width:1040px){
+@media(min-width:761px) and (max-width:1040px){
   .hdr__cta-long{display:none}
   .hdr__cta-short{display:inline}
 }
+
+/* ============================================================
+   REVIEW FIXES: targets, focus, control boundaries, logo wall
+   ============================================================ */
+
+/* ---- tap targets. 16 controls were under 44px, footer links at 18px ---- */
+.ftr__col a,.ftr__col li.muted{display:block;padding-block:.55rem;margin-block:-.1rem}
+.ftr__col ul{gap:.1rem}
+.hdr__burger{width:44px;height:44px}
+.hdr__link{padding:.72em .78em}
+.logo{padding-block:.5rem}
+
+/* ---- focus ring that survives sitting on the brand fill ----
+   --brand-2 on a --brand button was 1.56:1, so the ring vanished on the
+   one control it matters most on. White core, brand halo, reads on any
+   surface we have. */
+:focus-visible{
+  outline:2px solid #FFFFFF;
+  outline-offset:2px;
+  box-shadow:0 0 0 5px rgba(47,91,234,.85);
+  border-radius:4px;
+}
+
+/* ---- control boundaries were 1.48:1, below the 3:1 non-text floor,
+   so on the apply form you could not see where the fields were ---- */
+.input,.select,.textarea{border-color:var(--line-3)}
+.input:hover,.select:hover,.textarea:hover{border-color:var(--ink-4)}
+.choice span{border-color:var(--line-3)}
+
+/* ---- logo wall: client marks, not navigation ----
+   These were set in the display face at weight 650, the same treatment as
+   our own wordmark, on an infinite 44s marquee beside text meant to be read. */
+.logos__track{animation:none;width:auto;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:var(--s6) var(--s5);justify-items:center}
+@media(max-width:760px){.logos__track{grid-template-columns:repeat(2,1fr)}}
+.logos::before,.logos::after{display:none}
+.logos__item{
+  font-family:var(--sans);font-weight:450;font-size:1.02rem;letter-spacing:.01em;
+  color:var(--ink-2);opacity:1;
+}
+.logos__item:hover{color:var(--ink)}
+
+/* ---- partner status is the only third-party-verifiable claim here,
+   and it was rendered smaller than the fine print ---- */
+.authority{padding:var(--s7)}
+.authority__mark{font-size:1.06rem}
+.authority__mark svg{width:16px;height:16px}
+
+/* ---- the thing we want clicked was 13.76px, 17% of the H1 ---- */
+.btn{font-size:1rem;font-weight:600}
+.btn--sm{font-size:.9rem;min-height:44px}
+.btn--lg{font-size:1.06rem}
+/* every control clears 44px */
+.hdr__link,.skip,.logo,.ftr__col a{min-height:44px;display:flex;align-items:center}
+.ftr__col a{display:block;line-height:1.5}
+.logo{display:inline-flex}

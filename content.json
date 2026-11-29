@@ -36,7 +36,7 @@
     "_base_path_note": "Leave empty when the site is served from a domain root. Set to e.g. \"/peak-media-site\" (no trailing slash) when serving from a subpath, such as a GitHub Pages project site. The build rewrites every absolute href/src and every url() in the CSS."
   },
   "nav": {
-    "cta_label": "Apply to work with us",
+    "cta_label": "Get a free teardown",
     "primary": [
       {
         "label": "Results",
@@ -55,7 +55,7 @@
         "href": "/about.html"
       }
     ],
-    "cta_short": "Free teardown"
+    "cta_short": "Get a free teardown"
   },
   "badges": [
     {
@@ -69,19 +69,23 @@
   ],
   "hero": {
     "eyebrow": "For ecommerce brands spending $10k+ a month on ads",
-    "headline_a": "Meta and Google will both take credit",
-    "headline_b": "for the same sale.",
-    "sub": "That is why your reported ROAS looks healthy and your bank balance does not move. Peak Media runs both accounts against one blended number, and hands you the same dashboard we make decisions from.",
-    "cta_primary": "Apply to work with us",
+    "headline_a": "Meta and Google both claim",
+    "headline_b": "the same sale.",
+    "sub": "So your reported ROAS looks healthy while your bank balance does not move.",
+    "cta_primary": "Get a free teardown",
     "cta_secondary": "See what we look at first",
     "field_label": "Your store URL",
     "field_placeholder": "yourstore.com",
     "field_button": "Get a free teardown",
-    "field_hint": "We pull your public ad activity and landing pages before we ever speak. One field now, three quick questions on the next page.",
+    "field_hint": "We look at your account before we speak. One field now, three questions next.",
     "trust": [
       "Month to month. No long contracts.",
       "You own every ad account, pixel and audience.",
       "If we cannot beat your current numbers, we say so."
+    ],
+    "trust_short": [
+      "Month to month",
+      "You own the accounts"
     ]
   },
   "statband": [
@@ -116,7 +120,7 @@
   ],
   "statband_note": "Peak Media's own figures. Every one is confirmed before launch and kept current.",
   "proof": {
-    "eyebrow": "The mechanism",
+    "eyebrow": "",
     "heading": "One number reporting.",
     "sub": "Most agencies send a monthly slide deck built from whichever metric flattered them. You get the live view instead: what went in, what came back, what changed this week, and what we are doing about it. Same screen we use, no edit pass.",
     "points": [
@@ -144,21 +148,21 @@
       "range": "Oct 27 – Nov 25",
       "kpis": [
         {
-          "label": "Amount spent",
+          "label": "Spend",
           "value": "$48,920",
           "delta": "+12.4%",
           "dir": "up",
           "good": true
         },
         {
-          "label": "Purchase ROAS",
+          "label": "ROAS",
           "value": "3.84",
           "delta": "+0.41",
           "dir": "up",
           "good": true
         },
         {
-          "label": "Cost per purchase",
+          "label": "CPA",
           "value": "$31.07",
           "delta": "-18.2%",
           "dir": "down",
@@ -308,7 +312,7 @@
     "points_heading": "What that means week to week"
   },
   "screenshots": {
-    "eyebrow": "Receipts",
+    "eyebrow": "",
     "heading": "The four screens every client gets.",
     "sub": "Client names are blurred because these are live accounts under NDA. On a call we walk through them unblurred, and we will put the brand on the line if you want to hear it from them instead of us.",
     "demo": true,
@@ -549,7 +553,7 @@
     ]
   },
   "services": {
-    "eyebrow": "What we do",
+    "eyebrow": "",
     "heading": "Four things, done properly.",
     "sub": "We don't sell every channel. We sell the two that move DTC revenue, the creative that feeds them, and the site work that stops you wasting the clicks.",
     "items": [
@@ -600,7 +604,7 @@
     ]
   },
   "process": {
-    "eyebrow": "What happens after you click",
+    "eyebrow": "",
     "heading": "Three steps. No pitch deck.",
     "sub": "",
     "steps": [
@@ -625,7 +629,7 @@
     ]
   },
   "notfor": {
-    "eyebrow": "Fit",
+    "eyebrow": "",
     "heading": "Who this is not for.",
     "sub": "Saying it here saves us both a call.",
     "items": [
@@ -648,7 +652,7 @@
     ]
   },
   "testimonials": {
-    "eyebrow": "In their words",
+    "eyebrow": "",
     "heading": "What the people in the account say.",
     "sub": "",
     "items": [
@@ -679,7 +683,7 @@
     ]
   },
   "clients": {
-    "eyebrow": "Accounts we run",
+    "eyebrow": "",
     "heading": "Brands currently in the account.",
     "demo": true,
     "logos": [
@@ -711,7 +715,7 @@
     "_note": "Each entry: {\"name\": \"Brand\"} renders a wordmark, or add \"img\": \"/assets/clients/brand.svg\" for a real logo file."
   },
   "team": {
-    "eyebrow": "Who you'd work with",
+    "eyebrow": "",
     "heading": "A team of 15, and you'll know the three who touch your account.",
     "sub": "Peak Media is based in Minneapolis. You talk to the people inside the account, not to a layer in front of them.",
     "members": [
@@ -736,7 +740,7 @@
     ]
   },
   "faq": {
-    "eyebrow": "The uncomfortable questions",
+    "eyebrow": "",
     "heading": "What your CFO is going to ask.",
     "items": [
       {
@@ -774,10 +778,10 @@
     ]
   },
   "footer": {
-    "cta_eyebrow": "Next step",
+    "cta_eyebrow": "",
     "cta_heading": "Send us the URL. We will do the work before the call.",
     "cta_sub": "One field to start, then three quick questions. You keep the teardown whether or not we end up working together.",
-    "cta_button": "Get your free teardown",
+    "cta_button": "Get a free teardown",
     "cta_fine": "No obligation, no pitch deck. If we are not a fit we will say so and point you somewhere better.",
     "blurb": "Peak Media is a performance marketing agency in Minneapolis, Minnesota. We run Meta and Google ad accounts for ecommerce and DTC brands.",
     "columns": [
@@ -922,7 +926,7 @@
     ],
     "guarantee": "Whether you hire us or not, you keep the teardown.",
     "gate": "We run these by hand, so we do them for brands we think we can actually help. If that is not you, we will say so quickly rather than waste the call.",
-    "cta": "Get your free teardown"
+    "cta": "Get a free teardown"
   },
   "apply": {
     "eyebrow": "Free teardown",
@@ -1020,7 +1024,7 @@
     "book_sub": "Pick any slot that suits you. If nothing fits, ignore this and we will email you times instead once the teardown is written."
   },
   "cases_meta": {
-    "eyebrow": "Selected work",
+    "eyebrow": "",
     "heading": "Accounts, and what changed in them.",
     "sub": "Each figure carries its baseline and its window, because a number without those is just a shape.",
     "_schema": "Each case: {client, named(bool), vertical, headline, mechanism, consent, metrics:[{figure,label,method}]}. The build REFUSES to compile a metric with no `method` or a case with no `consent`. That is deliberate: see docs/CLAIMS_POLICY.md.",
@@ -1103,5 +1107,27 @@
         }
       ]
     }
-  ]
+  ],
+  "inline_cta": {
+    "after_gap": {
+      "line": "Want to know what your own gap looks like?",
+      "button": "Get a free teardown",
+      "fine": "Free, and yours whether or not we work together."
+    },
+    "after_services": {
+      "line": "See what we would change in your account first.",
+      "button": "Get a free teardown",
+      "fine": "No call required to get the document."
+    },
+    "after_reporting": {
+      "line": "This is the view you would get, on your own account.",
+      "button": "Get a free teardown",
+      "fine": "We write it before the call, not after."
+    },
+    "after_clients": {
+      "line": "Ready to see your own numbers read back to you?",
+      "button": "Get a free teardown",
+      "fine": "Three questions, about sixty seconds."
+    }
+  }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="{{ site.theme }}" class="no-js">
+<html lang="en" data-theme="{{ site.theme }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/css/sections.css{{ assethash("/css/sections.css") }}">
 {% block head_extra %}{% endblock %}
 
-<script>document.documentElement.classList.remove('no-js');{% if site.demo_mode and not site.form_endpoint %}window.PM_DEMO_FORMS=true;{% endif %}window.PM_BASE='{{ site.base_path }}';</script>
+<script>{% if site.demo_mode and not site.form_endpoint %}window.PM_DEMO_FORMS=true;{% endif %}window.PM_BASE='{{ site.base_path }}';</script>
 
 {# ---- Analytics / ad tracking. IDs live in content.json -> site.tracking ---- #}
 {% if site.tracking.ga4_id %}

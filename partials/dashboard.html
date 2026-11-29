@@ -3,7 +3,7 @@
 
 {# ---- Compact "glance" card used in the hero ---- #}
 {% macro glance(d) %}
-<div class="glance" data-reveal>
+<div class="glance">
   <div class="glance__head">
     <div class="adm__account">
       <span class="adm__avatar">{{ d.initials }}</span>
@@ -18,7 +18,7 @@
   <div class="glance__kpis">
     {% for k in d.kpis[:3] %}
     <div class="glance__kpi">
-      <span class="adm__kpi-l">{{ k.label }}</span>
+      <span class="adm__kpi-label">{{ k.label }}</span>
       <span class="adm__kpi-v">{{ k.value }}</span>
       <span class="adm__kpi-d {{ 'up' if k.good else 'down' }}">
         {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }}
@@ -42,7 +42,7 @@
 
 {# ---- Full ad-manager replica used in the mechanism section ---- #}
 {% macro full(d) %}
-<div class="win" data-reveal>
+<div class="win">
   <div class="win__bar">
     <span class="win__dots"><i></i><i></i><i></i></span>
     <span class="win__tag">Client reporting view</span>
@@ -65,11 +65,11 @@
       </span>
     </div>
 
-    <p class="adm__tier">1 &middot; Business outcome</p>
+    <p class="adm__tier-label">1 &middot; Business outcome</p>
     <div class="adm__kpis">
       {% for k in d.kpis %}
       <div class="adm__kpi">
-        <span class="adm__kpi-l">{{ k.label }}</span>
+        <span class="adm__kpi-label">{{ k.label }}</span>
         <span class="adm__kpi-v">{{ k.value }}</span>
         <span class="adm__kpi-d {{ 'up' if k.good else 'down' }}">
           {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }} vs prev.
@@ -78,11 +78,11 @@
       {% endfor %}
     </div>
 
-    <p class="adm__tier">2 &middot; Media health</p>
+    <p class="adm__tier-label">2 &middot; Media health</p>
     <div class="adm__kpis adm__kpis--sub">
       {% for k in d.health %}
       <div class="adm__kpi">
-        <span class="adm__kpi-l">{{ k.label }}</span>
+        <span class="adm__kpi-label">{{ k.label }}</span>
         <span class="adm__kpi-v">{{ k.value }}</span>
       </div>
       {% endfor %}
@@ -99,7 +99,9 @@
       {{ ch.dualline(d.series.revenue, d.series.spend, 900, 190, 'full') }}
     </div>
 
-    <div class="adm__scroll">
+    <details class="adm__disclose">
+      <summary>Campaign detail</summary>
+      <div class="adm__scroll">
       <table class="adm__table">
         <caption class="sr-only">Sample campaign performance table showing a representative Peak Media client reporting layout.</caption>
         <thead>
@@ -117,7 +119,8 @@
           <tr>
             <td>
               <span class="adm__row-state">
-                <i class="adm__state{{ ' adm__state--off' if r.state == 'off' else (' adm__state--learn' if r.state == 'learn' else '') }}"></i>
+                <span class="adm__status adm__status--{{ r.state }}">{{
+                  'Off' if r.state == 'off' else ('Learning' if r.state == 'learn' else 'Active') }}</span>
                 {{ r.name }}
               </span>
             </td>
@@ -130,7 +133,8 @@
           {% endfor %}
         </tbody>
       </table>
-    </div>
+      </div>
+    </details>
 
     <p class="adm__note">
       <b>Sample data.</b> {{ d.note }}
@@ -142,14 +146,14 @@
 
 {# ---- Compact per-platform reporting panel (the "receipts" grid) ---- #}
 {% macro panel(p, idx) %}
-<article class="rpanel" data-reveal data-d="{{ idx }}">
+<article class="rpanel">
   <header class="rpanel__head">
     <span class="rpanel__badge" style="--tone:var(--{{ p.tone }})">{{ p.initials }}</span>
     <span class="rpanel__who">
       <span class="rpanel__plat">{{ p.platform }}</span>
-      <span class="rpanel__acct">{{ p.account }}</span>
+      <span class="rpanel__acct-label">{{ p.account }}</span>
     </span>
-    <span class="rpanel__range">{{ p.range }}</span>
+    <span class="rpanel__range-label">{{ p.range }}</span>
   </header>
 
   <div class="rpanel__chart">
