@@ -52,20 +52,20 @@
 </section>
 
 {# ============ 2. PROOF BAR ============ #}
-<section class="section--tight" aria-label="Peak Media at a glance">
-  <div class="wrap wrap--wide">
-    <div class="statband">
-      {% for s in c.statband %}
-      <div class="statband__cell">
-        <span class="metric__value">{{ s|statfmt }}</span>
-        <span class="metric__label">{{ s.label }}</span>
-        <span class="metric__sub">{{ s.sub }}</span>
-      </div>
-      {% endfor %}
+<section class="proofband" aria-label="Peak Media at a glance">
+  <div class="statband">
+    {% for s in c.statband %}
+    <div class="statband__cell">
+      <span class="metric__value">{{ s|statfmt }}</span>
+      <span class="metric__label">{{ s.label }}</span>
+      <span class="metric__sub">{{ s.sub }}</span>
     </div>
-    <p class="fine statband__note">{{ c.statband_note }}</p>
+    {% endfor %}
+  </div>
+  <div class="proofband__note">
+    <p class="fine">{{ c.statband_note }}</p>
     {% if c.cases_meta.portfolio_note %}
-    <p class="fine statband__note" style="margin-top:var(--s3)">{{ c.cases_meta.portfolio_note }}</p>
+    <p class="fine" style="margin-top:var(--s2)">{{ c.cases_meta.portfolio_note }}</p>
     {% endif %}
   </div>
 </section>
@@ -97,9 +97,9 @@
 </section>
 
 {# ============ 4. THE ATTRIBUTION GAP ============ #}
-<section class="section section--alt section--line" id="gap">
+<section class="section section--alt section--line gapsec" id="gap">
   <div class="wrap wrap--wide">
-    <div class="shead">
+    <div class="shead gapsec__lead">
       {% if c.gap.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.gap.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.gap.heading }}</h2>
       <p class="lead">{{ c.gap.sub }}</p>
@@ -110,7 +110,7 @@
     {% set overlap = claimed - actual %}
     {% set actual_pct = (actual / claimed * 100)|round(2) %}
 
-    <div class="gap">
+    <div class="gap breakout breakout--wide">
       <div class="gap__bars">
 
         <div class="gap__block">
@@ -172,13 +172,13 @@
 {# ============ 5. THE MECHANISM + FULL DASHBOARD ============ #}
 <section class="section" id="reporting">
   <div class="wrap wrap--wide">
-    <div class="shead shead--center">
+    <div class="shead shead--center shead--narrow">
       {% if c.proof.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.proof.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.proof.heading }}</h2>
       <p class="lead">{{ c.proof.sub }}</p>
     </div>
 
-    {{ dash.full(c.proof.dashboard) }}
+    <div class="breakout breakout--wide">{{ dash.full(c.proof.dashboard) }}</div>
 
     <div class="grid grid--4 mech" data-dim>
       {% for p in c.proof.points %}
@@ -207,23 +207,27 @@
 {# ============ 6. SERVICES ============ #}
 <section class="section section--alt section--line" id="services">
   <div class="wrap wrap--wide">
-    <div class="shead">
+    <div class="shead shead--narrow">
       {% if c.services.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.services.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.services.heading }}</h2>
       <p class="lead">{{ c.services.sub }}</p>
     </div>
 
-    <div class="grid grid--2" data-dim>
+    <div class="svcrows">
       {% for s in c.services["items"] %}
-      <article class="card card--hover svc" id="{{ s.icon }}">
-        <span class="svc__ico">{% include "icons/" + s.icon + ".html" %}</span>
-        <h3>{{ s.name }}</h3>
-        <p>{{ s.copy }}</p>
-        <ul class="svc__list">
-          {% for pt in s.points %}
-          <li>{{ ch.check(12) }}<span>{{ pt }}</span></li>
-          {% endfor %}
-        </ul>
+      <article class="svcrow2" id="{{ s.icon }}">
+        <div>
+          <span class="svcrow2__n">{{ "%02d"|format(loop.index) }}</span>
+          <h3 class="svcrow2__name">{{ s.name }}</h3>
+        </div>
+        <div class="svcrow2__body">
+          <p>{{ s["copy"] }}</p>
+          <ul class="svc__list">
+            {% for pt in s.points %}
+            <li>{{ ch.check(12) }}<span>{{ pt }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
       </article>
       {% endfor %}
     </div>
@@ -282,16 +286,16 @@
 {# ============ 8. PROCESS ============ #}
 <section class="section section--alt section--line" id="process">
   <div class="wrap wrap--wide">
-    <div class="shead">
+    <div class="shead shead--narrow">
       {% if c.process.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.process.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.process.heading }}</h2>
     </div>
 
-    <div class="grid grid--3" data-dim>
-      {% for s in c.process.steps %}
-      <div class="step">
-        <span class="step__n">{{ s.n }} &middot; {{ s.time }}</span>
-        <h3 class="t-h3">{{ s.h }}</h3>
+    <div class="timeline">
+      {% for s in c.process["steps"] %}
+      <div class="tstop">
+        <span class="tstop__when">{{ s.time }}</span>
+        <h3>{{ s.h }}</h3>
         <p>{{ s.p }}</p>
       </div>
       {% endfor %}
@@ -301,13 +305,32 @@
 
 {# ============ 9. TESTIMONIALS ============ #}
 <section class="section" id="clients">
-  <div class="wrap wrap--wide">
-    <div class="shead">
-      {% if c.testimonials.eyebrow %}<p class="eyebrow eyebrow--brand">{{ c.testimonials.eyebrow }}</p>{% endif %}
-      <h2 class="t-h2">{{ c.testimonials.heading }}</h2>
+  <div class="wrap">
+    {% set quotes = c.testimonials["items"] %}
+    {% set lead = quotes[0] %}
+
+    {% if lead.get("placeholder") %}
+    <div class="leadquote leadquote--empty">
+      <p class="quote__pending-label">Awaiting client approval</p>
+      <p class="fine" style="margin-top:var(--s3)">{{ lead.hint }}</p>
     </div>
-    <div class="grid grid--3" data-dim>
-      {% for t in c.testimonials["items"] %}
+    {% else %}
+    <figure class="leadquote">
+      <blockquote class="leadquote__text">{{ lead.quote }}</blockquote>
+      <figcaption class="leadquote__who">
+        {% if lead.get("photo") %}<img class="quote__avatar" src="{{ lead.photo }}" alt="">
+        {% else %}<span class="quote__avatar quote__avatar--initials">{{ lead.initials }}</span>{% endif %}
+        <span style="text-align:left">
+          <span class="quote__name">{{ lead.name }}</span><br>
+          <span class="quote__role">{{ lead.role }}{% if lead.get("company") %}, {{ lead.company }}{% endif %}</span>
+        </span>
+      </figcaption>
+    </figure>
+    {% endif %}
+
+    {% if quotes|length > 1 %}
+    <div class="quotepair" data-dim>
+      {% for t in quotes[1:3] %}
         {% if t.get("placeholder") %}
         <div class="card quote quote--empty">
           <p class="quote__pending-label">Awaiting client approval</p>
@@ -328,6 +351,7 @@
         {% endif %}
       {% endfor %}
     </div>
+    {% endif %}
   </div>
 </section>
 
@@ -345,14 +369,14 @@
 </section>
 
 {# ============ 10. WHO IT IS NOT FOR ============ #}
-<section class="section section--invert" id="fit">
+<section class="section section--invert fitsec" id="fit">
   <div class="wrap wrap--wide">
     <div class="shead">
       {% if c.notfor.eyebrow %}<p class="eyebrow eyebrow--plain">{{ c.notfor.eyebrow }}</p>{% endif %}
       <h2 class="t-h2">{{ c.notfor.heading }}</h2>
       <p class="lead">{{ c.notfor.sub }}</p>
     </div>
-    <div class="grid grid--2" data-dim>
+    <div class="grid grid--2 fitsec__list" data-dim>
       {% for n in c.notfor["items"] %}
       <div class="notfor__item">
         <span class="notfor__x">{{ ch.cross(13) }}</span>

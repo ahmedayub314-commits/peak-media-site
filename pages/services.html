@@ -19,7 +19,7 @@
         <h2 class="t-h2">{{ s.name }}</h2>
       </div>
       <div class="svcrow__right">
-        <p class="lead">{{ s.copy }}</p>
+        <p class="lead">{{ s["copy"] }}</p>
         <ul class="svc__list" style="margin-top:var(--s5)">
           {% for pt in s.points %}
           <li>{{ ch.check(13) }}<span>{{ pt }}</span></li>
