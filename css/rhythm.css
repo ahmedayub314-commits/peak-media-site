@@ -1,0 +1,152 @@
+/* ============================================================
+   PEAK MEDIA — EDITORIAL RHYTHM
+   Nine section headings were rendering at an identical 720px,
+   left-aligned at the same x, inside a 1380px wrap. The uniformity
+   was the strongest "generated" signal on the page.
+
+   Each section below gets a layout that comes from what it holds:
+     hero        asymmetric split
+     proof bar   full-bleed band
+     gap         narrow lead, graphic breaks wider
+     reporting   centred lead, dashboard breaks wider
+     services    editorial rows, no cards
+     teardown    split, document weighted
+     process     horizontal timeline on one rule
+     clients     one large pull quote, two supporting
+     fit         centred
+     faq         narrow measure
+   ============================================================ */
+
+/* ---------- WIDTH SCALE --------------------------------------
+   Three measures instead of one. A section picks the one that
+   suits its content rather than defaulting to 720px. */
+.measure-tight{max-width:46ch}
+.measure{max-width:58ch}
+.measure-wide{max-width:72ch}
+
+/* content that steps outside its text column */
+.breakout{
+  width:min(100%, var(--max-wide));
+  margin-inline:auto;
+}
+/* No negative margins. The gap graphic and the dashboard already sit in
+   .wrap--wide while their lead text is held to a 50ch measure, so the
+   contrast between the two is there without risking overflow. An earlier
+   version used margin-inline:-5.5rem and produced horizontal scroll at
+   1280px, because the wrap was already at its max. */
+
+/* a band that runs the full width of the viewport */
+.band{
+  border-block:1px solid var(--line);
+  background:var(--bg-2);
+  padding-inline:var(--gutter);
+}
+.band--quiet{background:transparent;border-bottom:0}
+
+/* ---------- 1. PROOF BAR: full-bleed, no card chrome --------- */
+.proofband{border-block:1px solid var(--line)}
+.proofband .statband{border:0;max-width:var(--max-wide);margin-inline:auto}
+.proofband__note{
+  max-width:var(--max-wide);margin:0 auto;padding-block:var(--s4);
+  border-top:1px solid var(--line);
+}
+
+/* ---------- 2. GAP: narrow lead, graphic steps out ----------- */
+.gapsec__lead{max-width:50ch}
+.gapsec__lead h2{text-wrap:balance}
+
+/* ---------- 3. SERVICES: editorial rows, not a card grid -----
+   A 2x2 of equal cards gave all four services the same weight and
+   read as a template. Rows let the name carry size and the eye
+   travel down one column of rules. */
+.svcrows{border-top:1px solid var(--line)}
+.svcrow2{
+  display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);
+  gap:var(--s5) clamp(1.5rem,1rem + 3vw,4.5rem);
+  padding-block:clamp(2rem,1.4rem + 2vw,3.25rem);
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+@media(max-width:760px){
+  .svcrow2{grid-template-columns:1fr;gap:var(--s4)}
+}
+.svcrow2__n{
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);
+  text-transform:uppercase; /* label: 01 */ color:var(--ink-3);
+  display:block;margin-bottom:var(--s3);
+}
+.svcrow2__name{
+  font-family:var(--display);font-weight:650;letter-spacing:-.035em;line-height:1.05;
+  font-size:clamp(1.5rem,1.1rem + 1.7vw,2.3rem);color:var(--ink);
+}
+.svcrow2__body p{color:var(--ink-2);font-size:1rem;line-height:1.62;max-width:56ch}
+.svcrow2__body .svc__list{margin-top:var(--s5)}
+@media(min-width:761px){
+  .svcrow2__body .svc__list{
+    display:grid;grid-template-columns:1fr 1fr;gap:.55rem var(--s5);
+  }
+}
+
+/* ---------- 4. PROCESS: one rule, three stops ---------------- */
+.timeline{position:relative;display:grid;gap:var(--s7)}
+@media(min-width:761px){
+  .timeline{grid-template-columns:repeat(3,1fr);gap:var(--s7)}
+  .timeline::before{
+    content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--line);
+  }
+}
+.tstop{position:relative;padding-top:var(--s7)}
+.tstop::before{
+  content:"";position:absolute;top:5px;left:0;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--brand-2);
+}
+.tstop::after{
+  content:"";position:absolute;top:9px;left:4px;width:5px;height:5px;border-radius:50%;
+  background:var(--brand-2);
+}
+.tstop__when{
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);
+  text-transform:uppercase; /* label: 2 minutes */ color:var(--brand-2);
+  display:block;margin-bottom:var(--s3);
+}
+.tstop h3{font-size:1.14rem;margin-bottom:var(--s3)}
+.tstop p{color:var(--ink-2);font-size:.95rem;line-height:1.6}
+
+/* ---------- 5. CLIENTS: one quote carries the section -------- */
+/* The measure is set on the quote itself: a ch on the wrapper is measured in
+   16px body type, which squeezed 40px text into nine short lines. */
+.leadquote{
+  max-width:none;margin-inline:auto;text-align:center;
+  padding-block:var(--s6) var(--s8);
+}
+.leadquote__text{
+  font-family:var(--display);font-weight:550;letter-spacing:-.025em;
+  font-size:clamp(1.5rem,1.05rem + 2.1vw,2.5rem);line-height:1.22;color:var(--ink);
+  text-wrap:balance;max-width:30ch;margin-inline:auto;
+}
+.leadquote__who{
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  margin-top:var(--s6);
+}
+.leadquote--empty{
+  border:1px dashed var(--line-2);border-radius:var(--r-lg);
+  background:var(--bg-2);padding:var(--s8) var(--s6);max-width:48ch;
+}
+.quotepair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);
+  border-top:1px solid var(--line);padding-top:var(--s7)}
+@media(max-width:760px){.quotepair{grid-template-columns:1fr}}
+
+/* ---------- 6. FIT: centred ---------------------------------- */
+.fitsec .shead{margin-inline:auto;text-align:center;max-width:46ch}
+.fitsec__list{max-width:var(--max);margin-inline:auto}
+
+/* ---------- 7. SECTION HEAD VARIANTS ------------------------- */
+.shead--narrow{max-width:46ch}
+.shead--wide{max-width:60ch}
+
+
+/* vary the measure so headings stop sharing one width */
+#services .shead{max-width:42ch}
+#process .shead{max-width:56ch}
+#teardown .offer__copy .t-h2{max-width:15ch}
+#faq .shead{max-width:34ch}

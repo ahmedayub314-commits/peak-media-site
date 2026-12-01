@@ -1,0 +1,138 @@
+/* ============================================================
+   PEAK MEDIA, DESIGN TOKENS
+   One source of truth. Every colour, size and motion value in
+   the build resolves to something declared here.
+   To re-theme the entire site, change this file only.
+   ============================================================ */
+
+:root{
+  /* ---- SURFACES (dark instrument) ------------------------- */
+  /* Elevation ramp. The previous ramp spanned 1.25:1 from floor to top,
+     which is mathematically present and perceptually absent: cards dissolved
+     into the page on any dimmed or sunlit screen. Each step is now a real
+     lightness move, and the hairline carries the rest of the separation. */
+  --bg:          #08090C;   /* page floor */
+  --bg-2:        #10141B;   /* alternating band */
+  --surface:     #171B23;   /* cards */
+  --surface-2:   #1F242E;   /* raised: dashboard chrome, inputs */
+  --surface-3:   #2A303C;   /* hover / active */
+  --line:        rgba(255,255,255,.12);
+  --line-2:      rgba(255,255,255,.22);
+  --line-3:      rgba(255,255,255,.32);
+
+  /* ---- INK ------------------------------------------------ */
+  --ink:         #F2F5F9;
+  --ink-2:       #AEB7C4;   /* secondary copy, hints, disclosures */
+  --ink-3:       #8E97A6;   /* captions, labels. 6.0:1 on surface */
+  --ink-4:       #6B7585;   /* RULES AND DISABLED ONLY. Never text. */
+
+  /* ---- BRAND ---------------------------------------------- */
+  /* --brand is a FILL. As text it is 4.16-4.49:1 on our surfaces and fails
+     AA everywhere, so text and icons use --brand-2 (6.5-7.0:1). */
+  --brand:       #2F5BEA;   /* action fill. White on this is 5.52:1 */
+  --brand-hover: #4472FF;
+  --brand-2:     #7FA2FF;   /* brand as text on dark */
+  --brand-dim:   rgba(59,107,255,.14);
+  --brand-glow:  rgba(59,107,255,.42);
+
+  /* ---- DATA SEMANTICS (charts + metrics) ------------------ */
+  --up:          #2FD98A;   /* positive delta, revenue, ROAS */
+  --up-dim:      rgba(47,217,138,.13);
+  --down:        #FF5C5C;   /* negative delta, cost overrun */
+  --down-dim:    rgba(255,92,92,.13);
+  --warn:        #FFB13D;   /* spend, caution */
+  --warn-dim:    rgba(255,177,61,.13);
+  --viz-1:       #3B6BFF;
+  --viz-2:       #2FD98A;
+  --viz-3:       #A78BFA;
+  --viz-4:       #FFB13D;
+  --viz-5:       #38BDF8;
+
+  /* ---- ALPINE ACCENT (the "peak" gradient) ---------------- */
+  --alpine-a:    #3B6BFF;
+  --alpine-b:    #38BDF8;
+  --alpine-c:    #A78BFA;
+
+  /* ---- TYPE ----------------------------------------------- */
+  --display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* fluid display scale, clamp(min, preferred, max) */
+  --t-hero:   clamp(2.6rem, 1.35rem + 4.2vw, 5.45rem);  /* 41.6 -> 87px, 1.63x over H2 */
+  --t-h1:     clamp(2.3rem,  1.2rem + 4.1vw, 4.9rem);
+  --t-h2:     clamp(1.6rem, 1.05rem + 2.4vw, 3.4rem);   /* 25.6px floor */
+  --t-h3:     clamp(1.25rem, 1.02rem + .78vw, 1.65rem);
+  --t-lead:   clamp(1.03rem, .96rem + .32vw, 1.22rem);
+  --t-body:   1rem;
+  --t-sm:     .9rem;
+  --t-xs:     .8125rem;   /* 13px */
+  --t-label:  .75rem;       /* mono eyebrows / data labels. 12px floor */
+
+  --lh-tight: 1.04;   /* 1.0 collided descenders on a 3-line headline */
+  --lh-head:  1.1;
+  --lh-body:  1.62;
+
+  --tr-tight: -.035em;      /* big display */
+  --tr-snug:  -.018em;
+  --tr-label: .15em;        /* mono uppercase */
+
+  /* ---- SPACE (8px base) ----------------------------------- */
+  --s1: .25rem;  --s2: .5rem;   --s3: .75rem;  --s4: 1rem;
+  --s5: 1.5rem;  --s6: 2rem;    --s7: 2.5rem;  --s8: 3rem;
+  --s9: 4rem;    --s10: 5rem;   --s11: 6.5rem; --s12: 8rem;
+  --section-y: clamp(4.25rem, 2.2rem + 7.5vw, 8.5rem);
+
+  /* ---- LAYOUT --------------------------------------------- */
+  --max:       1200px;
+  --max-wide:  1380px;
+  --max-prose: 660px;
+  --gutter:    clamp(1.15rem, .6rem + 2.4vw, 2.75rem);
+
+  /* ---- SHAPE ---------------------------------------------- */
+  --r-sm:  6px;
+  --r:     12px;
+  --r-lg:  18px;
+  --r-xl:  26px;
+  --r-pill: 999px;
+
+  /* ---- DEPTH (dark-safe: light rim + deep drop) ----------- */
+  --sh-1: 0 1px 0 rgba(255,255,255,.045) inset, 0 2px 8px rgba(0,0,0,.4);
+  --sh-2: 0 1px 0 rgba(255,255,255,.05) inset, 0 12px 32px -12px rgba(0,0,0,.75);
+  --sh-3: 0 1px 0 rgba(255,255,255,.06) inset, 0 32px 70px -24px rgba(0,0,0,.88);
+  --sh-brand: 0 10px 34px -12px var(--brand-glow);
+
+  /* ---- MOTION --------------------------------------------- */
+  --e-out:      cubic-bezier(.22,.78,.3,1);
+  --e-inout:    cubic-bezier(.65,.02,.25,1);
+  --e-back-out: cubic-bezier(.34,1.56,.64,1);   /* overshoots on entry, small elements only */
+  --e-back-in:  cubic-bezier(.36,0,.66,-.56);
+  --d-fast: .14s;  --d: .26s;  --d-slow: .62s;  --d-section: .8s;
+
+  --header-h: 68px;
+
+  /* ---- BREAKPOINTS -----------------------------------------
+     Four, and only four. The build previously carried 23 distinct
+     max-width values, one per component, so the page reorganised
+     itself five times between tablet and phone.
+       bp-sm  560   phone
+       bp-md  760   large phone / small tablet
+       bp-lg 1040   tablet / small laptop
+       bp-xl 1280   desktop
+     Custom properties cannot be used in media queries, so these are
+     documentation and every @media below must use one of the four. */
+}
+
+/* ------------------------------------------------------------
+   LIGHT THEME, set <html data-theme="light"> to flip the site.
+   Kept complete so the palette decision stays reversible.
+   ------------------------------------------------------------ */
+:root[data-theme="light"]{
+  --bg:#FFFFFF; --bg-2:#F6F8FB; --surface:#FFFFFF; --surface-2:#F4F6FA; --surface-3:#EAEFF6;
+  --line:rgba(10,15,28,.09); --line-2:rgba(10,15,28,.14); --line-3:rgba(10,15,28,.24);
+  --ink:#0B1020; --ink-2:#444E60; --ink-3:#6B7589; --ink-4:#9AA3B2;
+  --brand-2:#2454E6;
+  --sh-1:0 1px 2px rgba(16,24,40,.06);
+  --sh-2:0 10px 26px -12px rgba(16,24,40,.22);
+  --sh-3:0 28px 60px -24px rgba(16,24,40,.28);
+}

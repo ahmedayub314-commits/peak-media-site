@@ -1,0 +1,352 @@
+/* ============================================================
+   PEAK MEDIA, DASHBOARD & DATA UI
+   The proof layer: ad-manager replica, metric cards, charts.
+   All charts are inline SVG generated at build time, no library.
+   ============================================================ */
+
+/* ---------- METRIC CARD ----------------------------------- */
+.metric{
+  display:flex;flex-direction:column;gap:var(--s3);
+  padding:var(--s6);border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--surface);position:relative;overflow:hidden;
+  transition:border-color var(--d) var(--e-out),transform var(--d) var(--e-out);
+}
+.metric:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.metric__label{
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--tr-label);
+  text-transform:uppercase;color:var(--ink-3); /* label: Ad spend managed */
+}
+.metric__value{
+  font-family:var(--display);font-weight:650;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(2rem,1.2rem + 2.4vw,3.1rem);color:var(--ink);
+}
+.metric__value sup{font-size:.46em;font-weight:550;vertical-align:super;letter-spacing:0;color:var(--ink-3)}
+.metric__sub{font-size:.86rem;color:var(--ink-3);line-height:1.45}
+.metric__delta{
+  display:inline-flex;align-items:center;gap:.35em;
+  font-family:var(--mono);font-size:.78rem;font-weight:500;
+}
+.metric__delta--up{color:var(--up)}
+.metric__delta--down{color:var(--down)}
+.metric__spark{margin-top:auto;padding-top:var(--s3);opacity:.9}
+
+/* big stat band (no card chrome, divided by rules) */
+.statband{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+@media(max-width:1040px){.statband{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.statband{grid-template-columns:1fr}}
+.statband__cell{
+  padding:var(--s7) var(--s5);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:var(--s2);
+}
+.statband__cell:last-child{border-right:0}
+@media(max-width:1040px){
+  .statband__cell:nth-child(2n){border-right:0}
+  .statband__cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:560px){
+  .statband__cell{border-right:0;border-bottom:1px solid var(--line)}
+  .statband__cell:last-child{border-bottom:0}
+}
+
+/* ---------- WINDOW CHROME (the "real app" frame) ---------- */
+.win{
+  border:1px solid var(--line-2);border-radius:var(--r-lg);
+  background:var(--surface);overflow:hidden;
+  box-shadow:var(--sh-3);
+  position:relative;
+}
+.win__bar{
+  display:flex;align-items:center;gap:var(--s4);
+  padding:.72rem var(--s5);
+  background:var(--surface-2);border-bottom:1px solid var(--line);
+}
+.win__dots{display:flex;gap:6px;flex:none}
+.win__dots i{width:9px;height:9px;border-radius:50%;background:var(--line-3);display:block}
+/* DEPRECATED: fake URL bars read as 'made in a screenshot tool'.
+   Kept only so an existing .win__url does not lose its styling. */
+.win__url{
+  flex:1;min-width:0;
+  font-family:var(--mono);font-size:0.75rem;color:var(--ink-3);
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:.36em .9em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  display:flex;align-items:center;gap:.5em;
+}
+.win__url svg{flex:none;opacity:.6}
+.win__tag{
+  font-family:var(--mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);flex:none;
+}
+
+/* ---------- AD MANAGER REPLICA ---------------------------- */
+.adm{background:var(--surface);font-size:.82rem}
+.adm__top{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding:var(--s5);border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.adm__account{display:flex;align-items:center;gap:.7rem;min-width:0}
+.adm__avatar{
+  width:30px;height:30px;border-radius:var(--r-sm);flex:none;display:grid;place-items:center;
+  background:var(--brand-dim);border:1px solid rgba(59,107,255,.25);
+  font-family:var(--mono);font-size:0.75rem;color:var(--brand-2);
+}
+.adm__name{font-weight:550;color:var(--ink);font-size:.92rem;line-height:1.25}
+.adm__meta{font-family:var(--mono);font-size:0.75rem;color:var(--ink-3);line-height:1.3}
+.adm__range{
+  font-family:var(--mono);font-size:0.75rem;color:var(--ink-2);
+  border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.42em .75em;
+  display:inline-flex;align-items:center;gap:.5em;flex:none;
+}
+
+/* KPI strip inside the dashboard */
+.adm__kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:1px solid var(--line);
+}
+@media(max-width:760px){.adm__kpis{grid-template-columns:1fr 1fr}}
+.adm__kpi{padding:var(--s5);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.4rem}
+.adm__kpi:last-child{border-right:0}
+@media(max-width:760px){
+  .adm__kpi:nth-child(2n){border-right:0}
+  .adm__kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+.adm__kpi-label{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.13em;text-transform:uppercase; /* label: Purchase ROAS */
+  color:var(--ink-3);
+}
+.adm__kpi-v{
+  font-family:var(--display);font-weight:650;font-size:1.52rem;letter-spacing:-.035em;
+  line-height:1.05;color:var(--ink);
+}
+.adm__kpi-d{font-family:var(--mono);font-size:0.75rem;display:flex;align-items:center;gap:.3em}
+.adm__kpi-d.up{color:var(--up)} .adm__kpi-d.down{color:var(--down)}
+
+/* chart panel */
+.adm__chart{padding:var(--s5);border-bottom:1px solid var(--line)}
+.adm__chart-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s5)}
+.adm__legend{display:flex;gap:var(--s4);flex-wrap:wrap}
+.adm__legend span{
+  font-family:var(--mono);font-size:0.75rem;color:var(--ink-3);
+  display:inline-flex;align-items:center;gap:.45em;
+}
+.adm__legend i{width:8px;height:8px;border-radius:2px;display:block;flex:none}
+
+/* data table */
+.adm__table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.adm__table th{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;text-align:right;
+  padding:.8rem var(--s4);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.adm__table th:first-child{text-align:left;padding-left:var(--s5)}
+.adm__table th:last-child{padding-right:var(--s5)}
+.adm__table td{
+  padding:.82rem var(--s4);border-bottom:1px solid var(--line);
+  text-align:right;font-family:var(--mono);font-size:.78rem;color:var(--ink-2);white-space:nowrap;
+}
+.adm__table td:first-child{
+  text-align:left;padding-left:var(--s5);font-family:var(--sans);font-size:.845rem;color:var(--ink);
+  white-space:normal;min-width:180px;
+}
+.adm__table td:last-child{padding-right:var(--s5)}
+.adm__table tr:last-child td{border-bottom:0}
+.adm__table tbody tr{transition:background var(--d-fast)}
+.adm__table tbody tr:hover{background:var(--surface-2)}
+.adm__row-state{display:inline-flex;align-items:center;gap:.5em}
+.adm__state{width:7px;height:7px;border-radius:50%;flex:none;background:var(--up)}
+.adm__state--off{background:var(--ink-4)}
+.adm__state--learn{background:var(--warn)}
+.adm__good{color:var(--up)}
+.adm__bad{color:var(--down)}
+
+/* the honest label, never let a demo read as a client claim */
+.adm__note{
+  display:flex;align-items:center;gap:.6em;flex-wrap:wrap;
+  padding:.85rem var(--s5);background:var(--bg-2);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.05em;color:var(--ink-2);
+}
+.adm__note b{color:var(--ink-3);font-weight:500}
+
+/* ---------- CHARTS ---------------------------------------- */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid-line{stroke:var(--line);stroke-width:1}
+.chart .axis-label{
+  font-family:var(--mono);font-size:9px;fill:var(--ink-4);letter-spacing:.06em;
+}
+.chart .line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chart .line--1{stroke:var(--viz-1)}
+.chart .line--2{stroke:var(--viz-2)}
+.chart .line--3{stroke:var(--viz-3)}
+.chart .bar{fill:var(--viz-1);transition:fill var(--d-fast)}
+.chart .bar--alt{fill:var(--viz-2)}
+.chart .dot{fill:var(--bg);stroke-width:2}
+
+/* Charts render complete. They carry information, so they must not
+   depend on a scroll event or an animation frame to be readable. */
+.chart .area{opacity:1}
+
+/* sparkline in a metric card */
+.spark{display:block;width:100%;height:30px;overflow:visible}
+.spark path.l{fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.spark path.a{stroke:none}
+
+/* ---------- PROOF / SCREENSHOT FRAME ---------------------- */
+.shot{
+  border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;
+  background:var(--surface-2);box-shadow:var(--sh-2);position:relative;
+}
+.shot img{width:100%;display:block}
+.shot__cap{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding:.7rem var(--s4);border-top:1px solid var(--line);background:var(--bg-2);
+  font-family:var(--mono);font-size:0.75rem;color:var(--ink-2);letter-spacing:.05em;
+}
+/* placeholder state while Khalid's real screenshots are pending */
+.shot--empty{
+  display:grid;place-items:center;min-height:240px;text-align:center;padding:var(--s7);
+  border-style:dashed;border-color:var(--line-2);background:var(--bg-2);
+}
+.shot--empty p{font-family:var(--mono);font-size:0.75rem;color:var(--ink-3);
+  letter-spacing:0;line-height:1.7}
+
+/* ---------- CASE STUDY CARD ------------------------------- */
+.case{
+  display:flex;flex-direction:column;overflow:hidden;height:100%;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
+  transition:border-color var(--d) var(--e-out),transform var(--d) var(--e-out);
+}
+.case:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.case__top{padding:var(--s6) var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.case__client{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.case__name{font-family:var(--display);font-weight:650;font-size:1.08rem;letter-spacing:-.02em}
+.case__vertical-label{font-family:var(--mono);font-size:0.75rem;letter-spacing:.12em;
+  text-transform:uppercase; /* label: Jewellery / DTC */color:var(--ink-3)}
+.case__headline{font-size:.95rem;color:var(--ink-2);line-height:1.55}
+.case__stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);margin-top:auto;
+}
+.case__stat{padding:var(--s5) var(--s4);border-right:1px solid var(--line);text-align:left}
+.case__stat:last-child{border-right:0}
+.case__stat-v{
+  font-family:var(--display);font-weight:650;font-size:1.28rem;letter-spacing:-.035em;
+  line-height:1.1;color:var(--ink);display:block;
+}
+.case__stat-v.up{color:var(--up)}
+.case__stat-label{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase; /* label: Blended ROAS */
+  color:var(--ink-3);margin-top:.35rem;display:block;line-height:1.4;
+}
+
+/* ---------- CASE STUDY: figure + label + METHOD ------------
+   The method line is part of the metric, not a footnote at the
+   bottom of the page. FTC 16 CFR 255.2(b) asks for the generally
+   expected result disclosed so it alters the net impression; a
+   disclaimer somewhere else does not do that.
+   ----------------------------------------------------------- */
+.case__stats--method{grid-template-columns:1fr}
+.casemetric{
+  display:grid;grid-template-columns:auto 1fr;gap:.2rem var(--s4);align-items:baseline;
+  padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);
+}
+.casemetric:last-child{border-bottom:0}
+.casemetric__fig{
+  font-family:var(--display);font-weight:650;font-size:1.5rem;letter-spacing:-.04em;
+  line-height:1.05;color:var(--up);grid-row:span 2;min-width:3.4em;
+}
+.casemetric__lbl{font-size:.9rem;color:var(--ink);font-weight:500;line-height:1.35}
+.casemetric__method{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.04em;color:var(--ink-2);
+  line-height:1.5;
+}
+.case__mech{
+  padding:var(--s5);border-top:1px solid var(--line);background:var(--bg-2);
+  font-size:.885rem;color:var(--ink-3);line-height:1.55;
+}
+.case__consent{
+  padding:.65rem var(--s5);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.05em;color:var(--ink-2);
+}
+.case--empty{
+  border-style:dashed;background:var(--bg-2);display:grid;place-items:center;
+  min-height:230px;text-align:center;padding:var(--s6);gap:var(--s3);
+}
+
+
+/* ---------- PER-PLATFORM RECEIPT PANEL -------------------- */
+.rpanel{
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color var(--d) var(--e-out),transform var(--d) var(--e-out);
+}
+.rpanel:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.rpanel__head{
+  display:flex;align-items:center;gap:.7rem;
+  padding:var(--s5);border-bottom:1px solid var(--line);
+}
+.rpanel__badge{
+  width:30px;height:30px;border-radius:var(--r-sm);flex:none;display:grid;place-items:center;
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.04em;
+  color:var(--tone);border:1px solid var(--tone);
+  background:color-mix(in srgb, var(--tone) 13%, transparent);
+}
+.rpanel__who{display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1}
+.rpanel__plat{font-size:.92rem;font-weight:550;color:var(--ink);line-height:1.25}
+.rpanel__acct-label{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:0;color:var(--ink-3);
+}
+.rpanel__range-label{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.07em;
+  text-transform:uppercase; /* label: Last 30 days */color:var(--ink-3);flex:none;
+}
+.rpanel__chart{padding:var(--s4) var(--s4) 0;position:relative}
+.rpanel__chart .chart{height:92px}
+
+.rpanel__metrics{
+  display:grid;grid-template-columns:1fr 1fr;margin:0;
+  border-top:1px solid var(--line);
+}
+.rpanel__m{
+  padding:.85rem var(--s5);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:.22rem;min-width:0;
+}
+.rpanel__m:nth-child(2n){border-right:0}
+.rpanel__m:nth-last-child(-n+2){border-bottom:0}
+.rpanel__m dt{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rpanel__m dd{
+  margin:0;font-family:var(--display);font-weight:650;letter-spacing:-.03em;
+  font-size:1.08rem;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+@media(max-width:560px){
+  .rpanel__m dd{font-size:.98rem}
+}
+
+
+/* ---------- TWO-TIER KPI LABELS --------------------------- */
+.adm__tier-label{
+  font-family:var(--mono);font-size:0.75rem;letter-spacing:.14em;text-transform:uppercase; /* label: Business outcome */
+  color:var(--ink-3);padding:.9rem var(--s5) .5rem;border-bottom:1px solid var(--line);
+  background:var(--bg-2);
+}
+.adm__kpis--sub .adm__kpi{padding-block:var(--s4)}
+.adm__kpis--sub .adm__kpi-v{font-size:1.12rem;color:var(--ink-2)}
+
+/* ---------- CAMPAIGN STATUS: a word, not a hue -----------
+   Status carried on a coloured dot alone is lost to colour-blind readers,
+   forced-colours mode and every screen reader.
+   --------------------------------------------------------- */
+.adm__status{
+  font-family:var(--mono);font-size:.75rem; /* label: Active */
+  border:1px solid currentColor;border-radius:var(--r-sm);
+  padding:.15em .45em;flex:none;line-height:1.3;
+}
+.adm__status--active{color:var(--up)}
+.adm__status--learn{color:var(--warn)}
+.adm__status--off{color:var(--ink-3)}
+.adm__row-state{display:inline-flex;align-items:center;gap:.6em;flex-wrap:wrap}

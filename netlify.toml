@@ -1,0 +1,54 @@
+# Peak Media — Netlify config
+# Build:  pip install jinja2 && python build.py
+# Publish dist/
+
+[build]
+  command = "pip install jinja2 pillow && python build.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# Pretty URLs: /apply instead of /apply.html
+[[redirects]]
+  from = "/apply"
+  to = "/apply.html"
+  status = 200
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 200
+[[redirects]]
+  from = "/results"
+  to = "/results.html"
+  status = 200
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+# The old WordPress one-pager used anchors. Keep every old link alive.
+[[redirects]]
+  from = "/contact"
+  to = "/apply.html"
+  status = 301
+[[redirects]]
+  from = "/contact/"
+  to = "/apply.html"
+  status = 301
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms.html"
+  status = 301
+[[redirects]]
+  from = "/terms-of-service/"
+  to = "/terms.html"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy.html"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy/"
+  to = "/privacy.html"
+  status = 301

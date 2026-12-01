@@ -1,0 +1,18 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peak Media">
+  <defs>
+    <linearGradient id="pmFront" x1="4" y1="27" x2="21" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2454E6"/>
+      <stop offset="1" stop-color="#5B8CFF"/>
+    </linearGradient>
+    <linearGradient id="pmBack" x1="16" y1="27" x2="30" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E3FA8"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- rear peak -->
+  <path d="M14.6 27 22.4 10.2 30.2 27Z" fill="url(#pmBack)" opacity=".62"/>
+  <!-- front peak -->
+  <path d="M1.8 27 11.5 6.2 21.2 27Z" fill="url(#pmFront)"/>
+  <!-- snow cap -->
+  <path d="M11.5 6.2 15.5 14.8 13.3 13.3 11.4 14.6 9.5 13.2 7.5 14.9Z" fill="#EAF2FF"/>
+</svg>
