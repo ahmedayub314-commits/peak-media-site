@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ---------- HERO ------------------------------------------ */
-.hero{position:relative;overflow:hidden;padding-block:clamp(3rem,1.5rem+5vw,6.5rem) clamp(3.5rem,2rem+5vw,7rem)}
+.hero{position:relative;overflow:hidden;padding-block:clamp(3rem,1.5rem + 5vw,6.5rem) clamp(3.5rem,2rem + 5vw,7rem)}
 .hero__glow{
   position:absolute;inset:-30% -10% auto -10%;height:900px;z-index:0;pointer-events:none;
   background:
@@ -15,7 +15,7 @@
 }
 .hero__inner{
   position:relative;z-index:1;
-  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,1rem+3.5vw,4.5rem);
+  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(2rem,1rem + 3.5vw,4.5rem);
   align-items:center;
 }
 @media(max-width:1040px){
@@ -88,13 +88,13 @@
   display:flex;flex-direction:column;gap:.35rem;min-width:0;
 }
 .glance__kpi:last-child{border-right:0}
-.glance__kpi .adm__kpi-v{font-size:clamp(1.15rem,.85rem+.85vw,1.6rem)}
+.glance__kpi .adm__kpi-v{font-size:clamp(1.15rem,.85rem + .85vw,1.6rem)}
 .glance__chart{padding:var(--s5) var(--s5) var(--s4)}
 .glance__chart .adm__legend{margin-top:var(--s4)}
 
 /* ---------- STAT BAND NOTE -------------------------------- */
 .statband__note{margin-top:var(--s4);max-width:60em}
-.statband .metric__value{font-size:clamp(1.9rem,1.2rem+2.1vw,2.85rem)}
+.statband .metric__value{font-size:clamp(1.9rem,1.2rem + 2.1vw,2.85rem)}
 .statband .metric__label{margin-top:.5rem}
 
 /* ---------- AUTHORITY ROW --------------------------------- */
@@ -127,7 +127,7 @@
 }
 .gap__val{
   font-family:var(--display);font-weight:650;letter-spacing:-.04em;line-height:1;
-  font-size:clamp(1.45rem,1.05rem+1.5vw,2.15rem);color:var(--ink);
+  font-size:clamp(1.45rem,1.05rem + 1.5vw,2.15rem);color:var(--ink);
 }
 
 .gap__track{
@@ -135,9 +135,11 @@
   background:var(--surface-3);display:flex;overflow:visible;
 }
 .gap__track--stack{overflow:hidden}
+/* Width is set directly. It used to start at 0 and wait for a reveal class;
+   when the reveal system was removed the rule that set the real width went
+   with it, and the bars shipped empty for two days. */
 .gap__seg{
-  display:block;height:100%;width:0;background:var(--tone);
-  transition:width 1.2s var(--e-out);
+  display:block;height:100%;width:var(--w);background:var(--tone);
 }
 .gap__seg:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}
 .gap__track--stack .gap__seg:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
@@ -193,7 +195,7 @@
 .adm__scroll table{min-width:660px}
 
 /* ---------- THE OFFER ------------------------------------- */
-.offer{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,1rem+3vw,4rem);align-items:center}
+.offer{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,1rem + 3vw,4rem);align-items:center}
 @media(max-width:1040px){.offer{grid-template-columns:1fr}}
 .offer__copy .t-h2{margin-top:var(--s4)}
 .offer__copy .lead{margin-top:var(--s4)}
@@ -240,7 +242,7 @@
 .quote--empty .fine{color:var(--ink-3);font-size:.9rem}
 
 /* ---------- APPLY PAGE ------------------------------------ */
-.apply{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,1rem+3.5vw,4.5rem);align-items:start}
+.apply{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,1rem + 3.5vw,4.5rem);align-items:start}
 @media(max-width:1040px){.apply{grid-template-columns:1fr}}
 .apply__aside{position:sticky;top:calc(var(--header-h) + var(--s6))}
 @media(max-width:1040px){.apply__aside{position:static}}
@@ -302,7 +304,7 @@
 .prose a{color:var(--brand-2);border-bottom:1px solid currentColor}
 
 /* ---------- PAGE HEAD ------------------------------------- */
-.phead{padding-block:clamp(3rem,2rem+3vw,5.5rem) var(--s8);border-bottom:1px solid var(--line);
+.phead{padding-block:clamp(3rem,2rem + 3vw,5.5rem) var(--s8);border-bottom:1px solid var(--line);
   position:relative;overflow:hidden}
 .phead__glow{position:absolute;inset:-60% -20% auto -20%;height:520px;z-index:0;pointer-events:none;
   background:radial-gradient(42% 46% at 50% 24%, rgba(59,107,255,.16), transparent 70%)}
@@ -326,7 +328,7 @@
 
 /* ---------- SERVICE ROWS (services page) ------------------ */
 .svcrow{
-  display:grid;grid-template-columns:.42fr .58fr;gap:clamp(1.5rem,1rem+2.5vw,3.5rem);
+  display:grid;grid-template-columns:.42fr .58fr;gap:clamp(1.5rem,1rem + 2.5vw,3.5rem);
   padding-block:var(--s9);border-top:1px solid var(--line);
 }
 .svcrow:first-child{border-top:0;padding-top:0}
@@ -420,7 +422,7 @@
 }
 .ctaband__line{
   font-family:var(--display);font-weight:600;letter-spacing:-.022em;
-  font-size:clamp(1.15rem,.95rem+.9vw,1.6rem);color:var(--ink);max-width:22ch;
+  font-size:clamp(1.15rem,.95rem + .9vw,1.6rem);color:var(--ink);max-width:22ch;
 }
 .ctaband__fine{margin-top:var(--s3)}
 @media(max-width:760px){
@@ -479,3 +481,23 @@
   .adm__disclose summary{display:none}
   .adm__disclose > .adm__scroll{display:block !important}
 }
+
+/* ---- found by Playwright at a true 375px (the preview pane was 398px) ---- */
+
+/* the three hero KPI values were wider than their cells */
+@media(max-width:560px){
+  .glance__kpi{padding:var(--s4) var(--s3)}
+  .glance__kpi .adm__kpi-v{font-size:1.02rem;letter-spacing:-.03em}
+  .glance__head{padding:var(--s4)}
+  .glance__chart{padding:var(--s4)}
+}
+
+/* the "claimed twice" tag is wider than the hatched region on a phone,
+   so it hangs below the bar, anchored to the region's right edge */
+@media(max-width:760px){
+  .gap__over-tag{position:absolute;top:calc(100% + 8px);right:0}
+  .gap__block:last-child .gap__keys{min-height:2.2rem;align-items:flex-start}
+}
+
+/* 'vs prev.' wrapped under each delta in the 2-up KPI grid on phones */
+@media(max-width:760px){ .adm__kpi-d .vs{display:none} }

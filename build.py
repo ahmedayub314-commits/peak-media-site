@@ -151,15 +151,30 @@ def reconcile_dashboard(data):
     roas = revenue / spend if spend else 0
     cpa = spend / purchases if purchases else 0
 
+    # Keyed on a stable `metric`, never on the display label. An earlier
+    # version matched on the label text, so shortening "Purchase ROAS" to
+    # "ROAS" silently switched the derivation off and two stale typed values
+    # shipped against a table that disagreed with them.
+    health = {k.get("metric"): k for k in d.get("health", [])}
+    impressions = num(health["impressions"]["value"]) if "impressions" in health else 0
+    clicks = num(health["clicks"]["value"]) if "clicks" in health else 0
     derived = {
-        "Amount spent": f"${spend:,.0f}",
-        "Purchase ROAS": f"{roas:.2f}",
-        "Cost per purchase": f"${cpa:,.2f}",
-        "Purchases": f"{purchases:,}",
+        "spend": f"${spend:,.0f}",
+        "roas": f"{roas:.2f}",
+        "cpa": f"${cpa:,.2f}",
+        "purchases": f"{purchases:,}",
+        "impressions": f"{impressions:,.0f}",
+        "clicks": f"{clicks:,.0f}",
+        "ctr": f"{(clicks / impressions * 100) if impressions else 0:.2f}%",
+        "cpm": f"${(spend / impressions * 1000) if impressions else 0:,.2f}",
     }
-    for k in d.get("kpis", []):
-        if k["label"] in derived:
-            k["value"] = derived[k["label"]]
+    for k in list(d.get("kpis", [])) + list(d.get("health", [])):
+        m = k.get("metric")
+        if m not in derived:
+            raise ContentError(
+                f'dashboard KPI "{k.get("label")}" has no derivable `metric` '
+                f'(got {m!r}). A typed dashboard number can drift from its table.')
+        k["value"] = derived[m]
 
     # scale the trend series so the chart totals match the table totals
     ser = d.get("series") or {}

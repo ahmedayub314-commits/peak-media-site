@@ -85,10 +85,8 @@
     {% if c.clients.logos %}
     <div class="logos" style="margin-top:var(--s7)">
       <div class="logos__track">
-        {% for pass in range(2) %}
-          {% for l in c.clients.logos %}
-          <span class="logos__item">{% if l.get("img") %}<img src="{{ l.img }}" alt="{{ l.name }}">{% else %}{{ l.name }}{% endif %}</span>
-          {% endfor %}
+        {% for l in c.clients.logos %}
+        <span class="logos__item">{% if l.get("img") %}<img src="{{ l.img }}" alt="{{ l.name }}">{% else %}{{ l.name }}{% endif %}</span>
         {% endfor %}
       </div>
     </div>

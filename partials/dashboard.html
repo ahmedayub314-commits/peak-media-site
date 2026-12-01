@@ -72,7 +72,7 @@
         <span class="adm__kpi-label">{{ k.label }}</span>
         <span class="adm__kpi-v">{{ k.value }}</span>
         <span class="adm__kpi-d {{ 'up' if k.good else 'down' }}">
-          {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }} vs prev.
+          {{ ch.caret('up' if k.dir == 'up' else 'down', 10) }}{{ k.delta }}<span class="vs">&nbsp;vs prev.</span>
         </span>
       </div>
       {% endfor %}

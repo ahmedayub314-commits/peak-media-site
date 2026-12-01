@@ -1,0 +1,13 @@
+{
+  "name": "peak-media-site",
+  "private": true,
+  "description": "Responsive and structural checks for the Peak Media site",
+  "scripts": {
+    "test": "python3 tests/verify.py && playwright test",
+    "test:live": "BASE_URL=https://ahmedayub314-commits.github.io/peak-media-site/ playwright test",
+    "shots": "node tests/shots.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

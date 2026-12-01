@@ -390,3 +390,6 @@ body.nav-open{overflow:hidden}
 .hdr__link,.skip,.logo,.ftr__col a{min-height:44px;display:flex;align-items:center}
 .ftr__col a{display:block;line-height:1.5}
 .logo{display:inline-flex}
+
+/* the header phone link was 31px tall: a tap-to-call control under 44px */
+.hdr__phone{min-height:44px}

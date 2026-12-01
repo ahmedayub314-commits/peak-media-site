@@ -152,28 +152,32 @@
           "value": "$48,920",
           "delta": "+12.4%",
           "dir": "up",
-          "good": true
+          "good": true,
+          "metric": "spend"
         },
         {
           "label": "ROAS",
           "value": "3.84",
           "delta": "+0.41",
           "dir": "up",
-          "good": true
+          "good": true,
+          "metric": "roas"
         },
         {
           "label": "CPA",
           "value": "$31.07",
           "delta": "-18.2%",
           "dir": "down",
-          "good": true
+          "good": true,
+          "metric": "cpa"
         },
         {
           "label": "Purchases",
           "value": "1,574",
           "delta": "+37.6%",
           "dir": "up",
-          "good": true
+          "good": true,
+          "metric": "purchases"
         }
       ],
       "series": {
@@ -293,21 +297,26 @@
       "health": [
         {
           "label": "Impressions",
-          "value": "2,655,400"
+          "value": "2,655,400",
+          "metric": "impressions"
         },
         {
           "label": "Clicks",
-          "value": "64,000"
+          "value": "64,000",
+          "metric": "clicks"
         },
         {
           "label": "CTR (all)",
-          "value": "2.41%"
+          "value": "2.41%",
+          "metric": "ctr"
         },
         {
           "label": "CPM",
-          "value": "$18.42"
+          "value": "$18.42",
+          "metric": "cpm"
         }
-      ]
+      ],
+      "_metric_note": "Every KPI carries a `metric` key. The build derives its value from the campaign rows (impressions and clicks are the only typed inputs) and refuses to build a KPI it cannot derive. Labels are display text only and can be renamed freely."
     },
     "points_heading": "What that means week to week"
   },
